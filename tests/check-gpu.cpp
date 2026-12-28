@@ -29,11 +29,27 @@ int main() try {
     gpu.loadSource(R"(
         @group(0) @binding(26) var<storage, read> numbers: array<f32>;
         @group(0) @binding(27) var<storage, read_write> squares: array<f32>;
+        @fragment fn cutout(@builtin(position) p: vec4f) {
+            if p.x < 2.0 { discard; }
+        }
+        @fragment fn solid() -> @location(0) vec4f { return vec4f(1); }
         @compute @workgroup_size(4)
         fn square(@builtin(global_invocation_id) i: vec3u) {
             squares[i.x] = numbers[i.x]*numbers[i.x];
         }
     )");
+    // Identical screen depth fails Less where the first draw wrote depth.
+    auto depth = gpu.texture(4, 1, depthFormat);
+    auto color = gpu.texture(4, 1);
+    gpu.pass({}, depth).draw({"screen", "cutout", Depth::Less}, {});
+    gpu.pass(color, depth, true).draw({"screen", "solid", Depth::Less}, {});
+    auto result = gpu.read(color);
+    for (unsigned x = 0; x < 4; ++x) {
+        uint16_t red;
+        std::memcpy(&red, result.data() + 8*x, sizeof(red));
+        if (red != (x < 2 ? 0x3c00 : 0))
+            throw std::runtime_error("Depth-only fragment discard changed coverage");
+    }
     std::array<float,4> input{0.0f,1.0f,-3.0f,0.5f}, squares{};
     gpu.compute("square",{gpu.storage(26,input.data(),input.size())},27,squares,1);
     if (squares != std::array<float,4>{0,1,9,0.25f})

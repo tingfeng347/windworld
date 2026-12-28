@@ -253,8 +253,9 @@ wgpu::RenderPipeline GPU::pipeline(const Pipeline& p, Format format, bool hasDep
         }
         fragment.module = module;
         fragment.entryPoint = p.fragment.c_str();
-        fragment.targetCount = 1;
-        fragment.targets = &color;
+        // A cutout shadow executes discard without a color attachment.
+        fragment.targetCount = format == Format::Undefined ? 0 : 1;
+        fragment.targets = fragment.targetCount ? &color : nullptr;
         d.fragment = &fragment;
     }
     auto pipeline = device.CreateRenderPipeline(&d);
