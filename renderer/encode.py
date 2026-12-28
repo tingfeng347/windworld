@@ -125,6 +125,24 @@ def avc_options(info):
     return options
 
 
+def short_reels(info):
+    bounds = [0, *info.get('cuts', []), info['frames']]
+    return any(b-a < 3 for a,b in zip(bounds, bounds[1:]))
+
+
+def reel_options(info, start, count):
+    clip = dict(info, frames=count, cutBlack=info['cutBlack']-start)
+    # x264 cannot sustain a two-frame decode delay on one- or two-frame
+    # shots. Use the same delay for every clip in a stream-copy timeline.
+    return avc_options(clip) + (['-bf', '0'] if short_reels(info) else [])
+
+
+def concat_entry(name, start, end, fps):
+    # Round absolute frame boundaries so fractional microseconds never accumulate.
+    us = round(end * 1_000_000 / fps) - round(start * 1_000_000 / fps)
+    return [f"file '{name}'", f'duration {us}us']
+
+
 def preview(film, size, samples):
     with TemporaryDirectory(dir=film.output) as folder:
         dest = Path(folder) / 'preview.mp4'
@@ -247,14 +265,9 @@ def master(film, args, temp):
     if sorted(set(bounds)) != bounds:
         raise ValueError('影片的分段帧号必须严格递增且位于片长内')
     lines = ['ffconcat version 1.0']
-    elapsed_us = 0
     for start, end in zip(bounds, bounds[1:]):
         segment = cache / f'{start:06d}.mp4'
-        # MP4 segment durations may be rounded to milliseconds. Round absolute
-        # frame boundaries once at the concat demuxer's microsecond precision.
-        end_us = round(end * 1_000_000 / info['fps'])
-        lines.extend([f"file '{segment.name}'", f'duration {end_us - elapsed_us}us'])
-        elapsed_us = end_us
+        lines.extend(concat_entry(segment.name, start, end, info['fps']))
         if args.resume and reusable(segment, key, end-start):
             print(f'复用第 {start}–{end-1} 帧', flush=True)
             continue

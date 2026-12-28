@@ -59,9 +59,9 @@ def render_clip(film, mode, size, shot, path):
     if mode == 'sphere':
         panorama.capture(film, size[0], samples, 'high', start, end-start, path, mux=False)
     else:
-        info = dict(film.info, frames=end-start, cutBlack=film.info['cutBlack']-start)
+        info = film.info
         film.pipe(tuple(size), samples, ['--start', str(start), '--count', str(end-start)],
-                  ['-an', *encode.convert('yuv420p'), *encode.avc_options(info),
+                  ['-an', *encode.convert('yuv420p'), *encode.reel_options(info, start, end-start),
                    *panorama.clocks(info['fps']), path], deep=info['deep'])
 
 
@@ -79,8 +79,7 @@ def assemble(film, mode, size, folder, rows):
     lines = ['ffconcat version 1.0']
     for row in rows:
         a, b = row['start'], row['end']
-        us = round(b*1_000_000/fps) - round(a*1_000_000/fps)
-        lines.extend([f"file '{a:06d}.mp4'", f'duration {us}us'])
+        lines.extend(encode.concat_entry(f'{a:06d}.mp4', a, b, fps))
     playlist = folder / 'join.ffconcat'
     playlist.write_text('\n'.join(lines)+'\n', encoding='ascii')
     path = folder / 'feature.mp4'
@@ -122,6 +121,8 @@ def deliver(film, config, revision, base=None, retake=(), keep=False):
             or len(set(retake)) != len(retake) or (keep and not base)):
         raise ValueError('局部重拍需指定基版和不重复的镜头起始帧')
     layout = dict(fps=film.info['fps'], sizes=sizes, bounds=[[a,b] for a,b,_ in shots])
+    if encode.short_reels(film.info):
+        layout['bframes'] = 0
     inputs = dependencies(film, config)
     tools = [encode.digest(Path(__file__)), encode.digest(Path(panorama.__file__))]
     if 'sphere' in sizes:

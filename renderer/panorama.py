@@ -154,7 +154,8 @@ def capture(film, width, samples, quality, start, count, dest, *, still=False, m
     else:
         output = encode.tracks(film, False, faststart=False) if mux else ['-an']
         info = dict(film.info, frames=count, cutBlack=film.info['cutBlack'] - start)
-        output += convert + encode.avc_options(info) + clocks(info['fps'])
+        codec = encode.avc_options(info) if mux else encode.reel_options(film.info, start, count)
+        output += convert + codec + clocks(info['fps'])
     film.pipe((face, face), samples, frames, output + [dest], **options)
 
 
@@ -176,9 +177,7 @@ def resume_movie(film, width, samples, quality, dest):
     for a, b in zip(bounds, bounds[1:]):
         clip = cache / f'{a:06d}-{b:06d}.mp4'
         stamp = f'{key}-{a}-{b}'
-        # Round endpoints, not individual durations, so errors never accumulate.
-        us = round(b * 1_000_000 / fps) - round(a * 1_000_000 / fps)
-        lines += [f"file '{clip.name}'", f'duration {us}us']
+        lines.extend(encode.concat_entry(clip.name, a, b, fps))
         if encode.reusable(clip, stamp, b-a):
             print(f'复用全景第 {a}–{b-1} 帧', flush=True)
             continue

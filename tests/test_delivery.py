@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -21,6 +22,23 @@ class Delivery(unittest.TestCase):
                          [(0,2,1),(2,5,6)])
 
     @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'needs ffmpeg')
+    def test_short_reel_before_long_reel(self):
+        def pipe(size, samples, frames, options, **kwargs):
+            subprocess.run([*encode.FFMPEG, '-f', 'lavfi', '-i', 'testsrc2=s=256x128:r=24',
+                            '-frames:v', frames[-1], *options], check=True)
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(encode, 'fingerprint', return_value='test'):
+            film = Film.__new__(Film)
+            film.output = film.source = Path(tmp)
+            film.mix = film.source / 'absent.wav'
+            film.pipe = pipe
+            for n in (1, 2):
+                film.info = dict(title='short', fps=24, frames=n+20, cuts=[n], deep=False, cutBlack=n+20)
+                folder = delivery.deliver(film, {'flat':[256,128]}, f'v{n}')
+                self.assertEqual(encode.check_frames(folder/'flat/feature.mp4', n+20)['has_b_frames'], 0)
+            self.assertNotIn('-bf', encode.reel_options(dict(frames=30, cuts=[10], cutBlack=30), 0, 10))
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'needs ffmpeg')
     def test_retake(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -38,7 +56,6 @@ class Delivery(unittest.TestCase):
 
             def pipe(size, samples, frames, options, **kwargs):
                 calls.append((samples, frames[1]))
-                import subprocess
                 subprocess.run([*encode.FFMPEG, '-f', 'lavfi', '-i', 'color=s=256x128:r=24',
                                 '-frames:v', '3', *options], check=True)
             film.pipe = pipe
