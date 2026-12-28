@@ -1,8 +1,8 @@
 # 《行灯记》案例
 
-这是 WindWorld 的浏览器探索游戏。玩家从雪岭出发，沿地标找灯，在旅途中解谜、留影、重访地点。实景与 ASCII 显示同一段旅程。这里以 `feat/wayfarer-dual-rendering` 的 `14723fd` 为查阅基准，具体改动以当前源码为准。
+这是 WindWorld 的浏览器探索游戏。玩家从雪岭出发，沿地标找灯，在旅途中解谜、留影、重访地点。实景与 ASCII 显示同一段旅程。
 
-先在目标仓库查 `games/wayfarer/README.md` 和 `games/wayfarer/游玩指南.md`。若游戏不在当前分支，用 `git worktree list` 找包含它的工作树，或用 `git show 14723fd:games/wayfarer/journey.js` 等只读查阅。本案例可以独立参考，主线未必附带游戏源码。不要为查看示例切换用户正在工作的分支。以下源文件相对 `games/wayfarer/`。
+先在目标仓库查 `games/wayfarer/README.md` 的「复用示例」和 `games/wayfarer/游玩指南.md`。若游戏不在当前分支，用 `git worktree list` 找包含它的工作树，不要为查看示例切换用户正在工作的分支。以下源文件相对 `games/wayfarer/`。
 
 ## 从一次选择追到结果
 

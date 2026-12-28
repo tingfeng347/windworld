@@ -1,13 +1,19 @@
 # 行灯记
 
-WindWorld 的四境探索游戏。玩家用浏览器进入同一个三维世界，可以在实景和 ASCII 之间切换。操作、故事路线和换设备方法见[游玩指南](./游玩指南.md)。
+从雪桥上的第一盏灯走起。你可以跟着罗盘去找下一座灯台，也可以乘缆车回看雪谷、放飞纸鹤探路，或在集市上空放飞亲手画的天灯。四境共有 12 张地图，按 **T** 就能在同一位置切换实景与 ASCII。
+
+[运行网页](#运行网页) · [游玩指南](游玩指南.md) · [复用示例](#复用示例) · [模型、画面与存档](#模型画面与存档) · [检查](#检查)
+
+[<img src="preview/snow-light.webp" width="49%" alt="风雪垭口，实景">](preview/snow-light.webp)
+[<img src="preview/snow-ink.webp" width="49%" alt="风雪垭口，同一帧的 ASCII 画面">](preview/snow-ink.webp)
 
 ## 运行网页
 
-从仓库根目录构建。需要 Python 3.9 或更新版本、支持 C++20 的编译器。可用 `CXX` 选编译器，默认使用 `c++`。
+从仓库根目录构建。需要 Python 3.9+ 和接受 Clang 或 GCC 参数的 C++20 编译器。默认调用 `c++`，可用 `CXX` 指定编译器。游戏自带着色器缓存，常规构建无需下载模型或安装 Dawn。
 
 ```sh
 python3 games/wayfarer/build.py
+# 需要本地网址时再启动服务
 python3 games/wayfarer/serve.py
 ```
 
@@ -17,6 +23,29 @@ python3 games/wayfarer/serve.py
 - HTTPS 或受支持的本机地址可以在标题点「离线」保存页面。脚本把副本和版本按目录隔离，更新后可在标题应用新版。进度、相簿独立于页面缓存。换浏览器、换地址、移动文件或清理网站数据前先导出游记。
 
 浏览器需要启用硬件加速并支持 WebGPU 或能渲染浮点缓冲的 WebGL 2。引擎先请求 WebGPU，初次取不到设备时尝试 WebGL 2。调试时可用 `?renderer=webgl` 单独验证后者。
+
+## 复用示例
+
+**试玩一段完整流程。** 标题选「开始旅程」，按空格找灯台，用 G 沿路漫游，走近后按 E 点灯。按 J 打开游记，放大罗盘预览下一站，按 Esc 取消。原目标应当保留。再确认新目标，切换画风，检查路线和已点亮的灯。
+
+| 想借用的做法 | 从这里读起 | 换一款游戏时要核对 |
+| --- | --- | --- |
+| 用三维道具显示任务进度 | [旅程和任务](journey.js) · [行灯拾取](lamplight.js) | 从已有进度推导显示状态，按新模型重新确定拾取位置 |
+| 游戏模拟与绘制分开 | [逻辑更新](game.js) · [画面循环](runtime.js) · [图形恢复](graphics.js) | 弱设备少画一帧时，移动、碰撞和按键仍按游戏时间运行 |
+| 同一机位切换画风 | [实景](real.wgsl) · [字符](world.wgsl) · [同帧对照](gallery.cjs) | 同一份相机、人物和关卡状态驱动两次绘制。对照图只改变着色方式 |
+| 能取消的选点与引路 | [放大罗盘](mapreader.js) · [地图交接](folios.js) · [界面检查](folio-check.cjs) | 区分预览和已提交的目标，取消后恢复原选项与焦点 |
+| 存档与离线更新 | [存档](profile.js) · [标题和存档栏](foyer.js) · [缓存](worker.js.in) | 新游戏要更换 `game.js` 的存档键、`profile.js` 的格式标识和 `worker.js.in` 的缓存前缀，避免覆盖玩家进度 |
+
+**取出可构建的源码。** 游戏逻辑、资产和测试在本目录。几何生成复用 [mesh.hpp](../../renderer/mesh.hpp) 和 [vec.hpp](../../renderer/vec.hpp)，网页嵌入 [webgpu.js](../../web/webgpu.js)。重新编译 WebGL 2 着色器还会用到 [glsl.py](../../web/glsl.py)。在包含示例的提交上运行以下命令，解压后从 `windworld/` 运行上面的构建命令。
+
+```sh
+git archive --format=zip --prefix=windworld/ -o wayfarer-source.zip HEAD \
+  games/wayfarer renderer/mesh.hpp renderer/vec.hpp web/webgpu.js web/glsl.py
+```
+
+新作品可以放在相邻的 `games/<id>/`，使用独立的 `build/<id>/` 和 `out/<id>/`。本作的四境数据、WWP2 网格格式、深度模式与六个显示入口相互配套。移植时先跑通一个场景，核对 `glstages.py`、`serve.py` 和测试中的路径，再接入其他地图。
+
+**制作演示画册。** 安装下文的浏览器检查依赖后，在支持 WebGPU 的 Chrome 上运行 `node games/wayfarer/gallery.cjs --width 960 --out build/wayfarer/gallery`。脚本在相同机位和时刻分别渲染实景、ASCII，检查人物与镜头参数。将生成的 `画册.html` 复制到 `out/wayfarer/`，即可拖动分界线对照画风，从画册进入游戏。本文的配图取自这组画面的 `snow-light.webp` 与 `snow-ink.webp`。
 
 ## 模型、画面与存档
 

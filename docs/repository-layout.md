@@ -22,6 +22,7 @@ windworld/
 │   ├── encode.py              # FFmpeg 编码、音轨、字幕与分段缓存
 │   └── dawn.cmake             # 本地 SDK 或带校验值的下载
 ├── models/                    # 跨影片复用的程序化模型，按影片清单加载
+├── games/wayfarer/            # 行灯记，独立网页游戏的场景、交互、着色器与测试
 ├── films/
 │   ├── before-rain/
 │   │   ├── film.cpp           # 片名、画幅、镜头切点、绘制顺序
@@ -36,6 +37,7 @@ windworld/
 │   ├── last-jump/
 │   └── sunrise-mechanic/
 ├── .agents/skills/windworld/   # WindWorld Agent 技能、动画和配乐示例
+├── .agents/skills/windworld-game/ # 游戏玩法、网页性能与行灯记案例
 ├── .agents/skills/windworld-360/ # 用户明确要求时生成全景视频的可选技能
 ├── .agents/skills/windworld-character/ # 按明确要求为指定角色做精细建模
 ├── resources.json             # 发布版资源的体积和 SHA-256
@@ -45,6 +47,8 @@ windworld/
 │   └── character-modeling.md  # 人物定妆、材质与复拍记录表
 └── .github/workflows/         # 三平台构建
 ```
+
+游戏示例见[《行灯记》](../games/wayfarer/README.md)。在仓库根目录运行 `python3 games/wayfarer/build.py` 即可生成 `out/wayfarer/index.html`。新游戏按作品标识分目录，构建产物和存档独立。
 
 [主技能](../.agents/skills/windworld/SKILL.md)负责常规定妆与上色。[精细人物建模](../.agents/skills/windworld-character/SKILL.md)与 [360° 全景](../.agents/skills/windworld-360/SKILL.md)分别按需启用。人物造型、配色和复拍的记录方法见[人物制作手册](character-modeling.md)。
 
