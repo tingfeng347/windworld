@@ -53,6 +53,15 @@ class Delivery(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'keep-unselected'):
                     delivery.deliver(film, config, 'two', 'one', [3])
                 two = delivery.deliver(film, config, 'two', 'one', [3], True)
+                try:
+                    from renderer import pulses
+                except ModuleNotFoundError:
+                    pass
+                else:
+                    movie = two / 'flat/feature.mp4'
+                    self.assertEqual([r[0] for r in pulses.scan(movie,{3})], [1,4])
+                    windows = list(pulses.audio(movie,film.mix,12000))
+                    self.assertEqual(windows[0]['compared'],12000)
                 self.assertEqual(calls, [(1,'0'),(1,'3'),(2,'3')])
                 self.assertEqual((one/'manifest.json').read_bytes(), before)
                 rows = json.loads((two/'manifest.json').read_text())['editions']['flat']['shots']
@@ -64,3 +73,21 @@ class Delivery(unittest.TestCase):
                     delivery.deliver(film, config, 'three', 'two', [3])
                 self.assertFalse((two.parent/'three').exists())
                 self.assertTrue((one/'flat/000000.mp4').stat().st_size > 6)
+
+
+class Quality(unittest.TestCase):
+    def test_pulse_and_lag(self):
+        try:
+            from renderer import pulses
+            import numpy as np
+        except ModuleNotFoundError as error:
+            if error.name not in ('numpy','cv2'):
+                raise
+            self.skipTest('optional motion screening dependencies')
+        rng = np.random.default_rng(42)
+        a = rng.integers(30,170,size=(240,320),dtype=np.uint8)
+        self.assertGreater(pulses.inspect(a,a+30,a)[2],25)
+        self.assertEqual(pulses.inspect(a,a+15,a+30)[2],0)
+        audio = rng.normal(size=(12000,2))
+        self.assertEqual(pulses.alignment(audio,np.roll(audio,117,axis=0))['lagSamples'],117)
+        self.assertIsNone(pulses.alignment(audio,audio*0))
