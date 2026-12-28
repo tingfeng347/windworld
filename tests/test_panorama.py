@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import render
-from renderer import encode, panorama
+from renderer import conform, encode, panorama
 
 
 class Panorama(unittest.TestCase):
@@ -95,6 +95,7 @@ class Panorama(unittest.TestCase):
                 sp.run([*encode.FFMPEG, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo',
                         '-t', '4', source / 'audio/mix.wav'], check=True)
                 clip = next((root / 'build/reels').rglob('000092-000096.mp4'))
+                self.assertEqual(conform.compare(movie, clip.parent / 'list.ffconcat'), (2, 96))
                 clip.write_bytes(b'truncated')
                 panorama.export(film, 1024, 1, resume=True)
                 self.assertEqual(calls, [(92, 4)])

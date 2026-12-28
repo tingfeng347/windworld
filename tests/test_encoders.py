@@ -9,7 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from renderer import encode
+from renderer import conform, encode
 
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'requires FFmpeg')
@@ -39,6 +39,7 @@ class VideoOutput(unittest.TestCase):
             args = SimpleNamespace(encoder='libx265', resume=False, samples=None)
             video = root / 'master.mp4'
             encode.master(film, args, video)
+            self.assertEqual(conform.compare(video, root / "reels/sample/list.ffconcat"), (3, 12))
             pts = subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'packet=pts',
                                            '-of', 'csv=p=0', video])
             self.assertEqual(sorted(map(int, pts.split())), list(range(0, 12000, 1000)))
