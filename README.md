@@ -41,7 +41,7 @@
   <a href="https://tingfeng347.github.io/windworld/wayfarer/"><img src="games/wayfarer/preview/snow-light.webp" width="49%" alt="星落雪岭实景，旅人走向极光下的村庄"></a>
   <a href="https://tingfeng347.github.io/windworld/wayfarer/"><img src="games/wayfarer/preview/snow-ink.webp" width="49%" alt="同一机位的 ASCII 雪岭，旅人和灯火由字符绘成"></a><br>
   从星落雪岭出发，穿过灯芯古森与日轮古城，乘风抵达云帆群岛。沿途拼合景盘，点亮四境的 40 盏灯。按 <kbd>T</kbd>，同一座雪桥就会变成一幅会动的字符画。<br>
-  <a href="https://tingfeng347.github.io/windworld/wayfarer/"><strong>直接开玩</strong></a> · <a href="https://github.com/tingfeng347/windworld/releases/download/assets-v1/wayfarer-v1-b8d1a92f6eb9.html">下载离线版 · 22.38 MB</a>
+  <a href="https://tingfeng347.github.io/windworld/wayfarer/"><strong>直接开玩</strong></a> · <a href="https://github.com/tingfeng347/windworld/releases/download/assets-v1/wayfarer-v1-b8d1a92f6eb9.html">下载离线版 · 22.38 MB</a> · <a href="games/wayfarer/游玩指南.md">游玩指南</a> · <a href="games/wayfarer/">游戏源码</a> · <a href="games/wayfarer/README.md#复用示例">复用示例</a>
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ python3 render.py web last-jump
 
 打开 `out/last-jump/web/index.html` 即可体验。视频导出还需要 FFmpeg 和 ffprobe。
 
-[**试玩《行灯记》**](https://tingfeng347.github.io/windworld/wayfarer/)　用开启硬件加速的浏览器打开，选「开始旅程」。用 WASD 行走，拖动环视，靠近灯台按 E 点灯。
+[**在线试玩《行灯记》**](https://tingfeng347.github.io/windworld/wayfarer/)，或从仓库根目录运行 `python3 games/wayfarer/build.py`，双击生成的 `out/wayfarer/index.html` 即可离线游玩。选「开始旅程」，用 WASD 行走，拖动环视，靠近灯台按 E 点灯。
 
 [《潮尺》](docs/chaochi.md)可回看香港七站潮位，并通过本机服务接收新观测。运行 `python render.py twin chaochi` 缓存地图并生成 `out/chaochi/index.html`，之后可加 `--offline` 离线构建。[Unity 源码与构建](twins/chaochi/unity/README.md) · [GLB 与 Blender](twins/chaochi/exchange/README.md)
 
@@ -78,6 +78,7 @@ python3 render.py web last-jump
 | [`$windworld-character`](.agents/skills/windworld-character/SKILL.md) | 按明确要求精细建模指定角色 |
 | [`$windworld-360`](.agents/skills/windworld-360/SKILL.md) | 全景静帧、视频与离线环视预览 |
 | [`$windworld-twin`](.agents/skills/windworld-twin/SKILL.md) | 观测型三维数字孪生、历史回看与数据溯源 |
+| [`$windworld-game`](.agents/skills/windworld-game/SKILL.md) | 可玩的网页与桌面游戏、关卡与操控、实时渲染优化 |
 
 ## 文档
 

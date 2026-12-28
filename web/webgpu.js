@@ -43,10 +43,14 @@ async function webGPU(scene, device) {
     if (!pipelines.has(key)) pipelines.set(key, device.createRenderPipeline({
       layout:'auto', vertex:{module, entryPoint:vertex},
       primitive:{topology:strip ? 'triangle-strip' : 'triangle-list'},
+      // A coverage pass populates depth in the current render pass without
+      // touching the color attachment. The equal test then shades only hits.
       fragment:fragment ? {module, entryPoint:fragment, targets:[{format,
+        writeMask:depth === 'coverage' ? 0 : GPUColorWrite.ALL,
         blend:additive ? {color:blend, alpha:blend} : undefined}]} : undefined,
-      depthStencil:hasDepth ? {format:'depth32float', depthWriteEnabled:depth !== 0 && depth !== 4,
-        depthCompare:['always','less','greater','always','less'][depth]} : undefined
+      depthStencil:hasDepth ? {format:'depth32float', depthWriteEnabled:depth !== 0 && depth !== 4 && depth !== 'equal',
+        depthCompare:depth === 'coverage' ? 'less' : depth === 'equal' || depth === 'less-equal' ? depth :
+          ['always','less','greater','always','less'][depth]} : undefined
     }));
     return pipelines.get(key);
   }

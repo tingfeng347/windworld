@@ -1,0 +1,36 @@
+#ui.atDial{display:none}
+#glass{position:fixed;inset:0;pointer-events:none;letter-spacing:.11em;color:#f7edd6;
+  font:15px "PingFang SC",sans-serif;text-shadow:0 1px 4px #000,0 0 9px #000}
+#glass button{font-size:15px;pointer-events:auto;min-height:36px;text-shadow:inherit}
+#glass button:hover,#glass button[aria-pressed=true],#glassLight{color:#8df5eb}
+#glass button[aria-pressed=true]{box-shadow:inset 0 -1px currentColor}
+#glass .aligned:before{content:"·";color:#ffcf68;position:absolute;margin-left:-10px}
+#glass.silent>:not(.keep){display:none}
+.dialTop,.dialBottom{position:absolute;left:0;right:0;padding-inline:3vw}
+.dialTop{display:flex;align-items:center;gap:2vw;top:0;padding-block:15px 45px;background:linear-gradient(#030710df,transparent)}
+.dialTop strong{font:23px "Songti SC",serif;margin-right:auto}
+#glassRegion,#glassProgress{font:13px Menlo,"PingFang SC",sans-serif;color:#e2c790}
+.dialBottom{bottom:0;text-align:center;padding-block:39px 16px;background:linear-gradient(transparent,#02050da6 51%,#030812ec)}
+.dialBottom p,.dialBottom div{display:flex;align-items:center;justify-content:center;gap:clamp(13px,2.3vw,31px)}
+.dialBottom p{margin:0 0 8px;font-size:14px}
+#glassPlay button:first-child,#glassPlay button:nth-child(5){font-size:21px}
+@media(max-width:735px),(max-height:560px){
+ #glass button{font-size:13px}
+ .dialBottom p{font-size:12px;letter-spacing:0;gap:11px}
+ .dialTop{padding-block:6px 15px;gap:14px}
+ .dialTop strong{font-size:18px}
+ #glassRegion,#glass kbd{display:none}
+ .dialBottom{padding-block:12px 8px}
+ .dialBottom p{margin-bottom:0}
+ .dialBottom div{gap:13px}
+}
+@media(max-width:354px){
+ #glass button{font-size:12px}
+ .dialBottom div{gap:9px}
+ .dialTop{gap:10px}.dialTop strong{font-size:16px}
+}
+@media(max-height:495px) and (orientation:landscape){
+ .dialBottom{padding-bottom:2px}.dialBottom p{font-size:11px}
+ .dialTop{padding-block:1px 10px}
+ #glass button{min-height:31px}
+}

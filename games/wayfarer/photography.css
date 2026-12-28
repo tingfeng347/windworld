@@ -1,0 +1,50 @@
+#ui.composing>*:not(#stick),#ui.quietStudio #stick{display:none}
+#studio{position:fixed;inset:0;overflow:hidden;pointer-events:none;color:#f9f3e6;font-size:15px;font-family:"PingFang SC",sans-serif;text-shadow:0 1px 5px #000}
+#studio button,#studio input{pointer-events:auto;text-shadow:inherit}
+#studio button:focus-visible,#studio input:focus-visible{outline-offset:3px;outline:1px solid var(--ink)}
+#studio button:hover,#studio [aria-pressed=true]{color:var(--ink)}
+#studio.quiet>*:not(#frameLines):not(#cameraNotice){display:none}
+#studioTop,#studioBottom{position:absolute;left:0;right:0;padding:22px 3vw;display:flex;gap:24px;align-items:center}
+#studioTop{top:0;background:linear-gradient(#050a12db,transparent);padding-bottom:61px}
+#studioTop strong{font:600 20px "Songti SC",serif;letter-spacing:.15em}
+#sceneLabel{font-family:"Songti SC",serif;color:#f6deae;letter-spacing:.08em;margin-right:auto}
+#studioTop button{padding-block:7px}
+#shutter{font-weight:600;letter-spacing:.12em;color:var(--ink)}
+#shutter:before{content:"";display:inline-block;width:9px;height:9px;background:currentColor;border:2px solid #25272b;outline:1px solid currentColor;border-radius:50%;margin-right:10px}
+#studioBottom{bottom:0;align-items:flex-end;justify-content:space-between;background:linear-gradient(transparent,#04070dc9);padding-top:60px}
+#studioBottom small{color:#eee0cc;line-height:2.04;letter-spacing:.052em}
+#negative{color:var(--ink);font:12px Menlo,monospace}
+#dials{display:grid;gap:5px}
+#dials label{display:flex;gap:15px;justify-content:space-between;align-items:center;font-size:13px}
+#dials output,#viewAngle{display:inline-block;text-align:right;min-width:40px;font:13px Menlo,monospace;color:var(--ink)}
+#dials input{width:clamp(133px,12vw,193px);accent-color:var(--ink);cursor:pointer}
+#lensControl{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+#lensControl button{min-width:30px;font:19px Menlo,monospace}
+#resetShot{font-size:13px;color:#f4e3bb}
+#frameLines{position:absolute}
+#frameLines.crop{outline:1px solid #f9eed888;box-shadow:0 0 0 200vmax #020408bf}
+#frameLines.grid{background:
+  linear-gradient(to right,transparent calc(33.333% - .5px),#fff8db66 calc(33.333% - .5px) calc(33.333% + .5px),transparent calc(33.333% + .5px) calc(66.667% - .5px),#fff8db66 calc(66.667% - .5px) calc(66.667% + .5px),transparent calc(66.667% + .5px)),
+  linear-gradient(to bottom,transparent calc(33.333% - .5px),#fff8db66 calc(33.333% - .5px) calc(33.333% + .5px),transparent calc(33.333% + .5px) calc(66.667% - .5px),#fff8db66 calc(66.667% - .5px) calc(66.667% + .5px),transparent calc(66.667% + .5px))}
+#reticle{position:absolute;width:39px;height:39px;border:1px solid var(--ink);transform:translate(-50%,-50%);box-shadow:0 0 6px #03071185}
+#cameraNotice{position:absolute;top:17%;width:100%;text-align:center;font:600 20px "Songti SC",serif;letter-spacing:.14em}
+#lift{display:none}
+@media(max-width:1060px){#sceneLabel{display:none}#studioTop strong{margin-right:auto}#studioTop{gap:16px}}
+@media(max-width:874px){#studioTop strong{display:none}#studioTop{justify-content:space-between;font-size:13px}#studioBottom small{display:none}}
+.touch #studioBottom small{display:none}
+.touch #lift{display:grid;gap:8px;position:fixed;right:4vw;bottom:150px;touch-action:none}
+.touch #lift button{touch-action:none;padding:9px 15px;border:1px solid #fff0c850;color:#ffefbc;background:#071322a8;font-size:13px}
+.touch #dials{margin-left:auto}
+.touch #studioBottom{padding-bottom:24px}
+@media(max-width:630px){
+  #studioTop{padding-top:14px;gap:2px 15px;font-size:13px;justify-content:center;flex-wrap:wrap}
+  #studioTop kbd,#resetShot{display:none}
+  .touch #dials label{gap:6px}.touch #dials input{width:106px;min-height:28px}
+  #studioBottom{padding-bottom:9px}
+  #cameraNotice{font-size:16px}
+}
+@media(max-height:520px){
+  #studioTop{padding:5px 3vw 32px}.touch #lift{display:flex;bottom:15px;right:3vw}
+  .touch #dials{margin-right:auto}.touch #studioBottom{padding-bottom:13px}#resetShot{display:none}
+}
+@media(max-width:370px){nav{gap:7px!important}#title{font-size:14px!important}}
