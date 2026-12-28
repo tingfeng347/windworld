@@ -68,6 +68,7 @@ Open the repository in an agent that supports project skills and try this prompt
 | [`$windworld-character`](.agents/skills/windworld-character/SKILL.md) | Detailed modeling for a specified character on request |
 | [`$windworld-360`](.agents/skills/windworld-360/SKILL.md) | Panoramic stills, 360° video and offline previews |
 | [`$windworld-twin`](.agents/skills/windworld-twin/SKILL.md) | Observation-based 3D twins, historical replay and data provenance |
+| [`$windworld-game`](.agents/skills/windworld-game/SKILL.md) | Playable web and desktop games, level design, controls and real-time rendering |
 
 ## Documentation
 

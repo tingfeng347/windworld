@@ -68,6 +68,7 @@ python3 render.py web last-jump
 | [`$windworld-character`](.agents/skills/windworld-character/SKILL.md) | 按明确要求精细建模指定角色 |
 | [`$windworld-360`](.agents/skills/windworld-360/SKILL.md) | 全景静帧、视频与离线环视预览 |
 | [`$windworld-twin`](.agents/skills/windworld-twin/SKILL.md) | 观测型三维数字孪生、历史回看与数据溯源 |
+| [`$windworld-game`](.agents/skills/windworld-game/SKILL.md) | 可玩的网页与桌面游戏、关卡与操控、实时渲染优化 |
 
 ## 文档
 
