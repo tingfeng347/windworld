@@ -62,9 +62,6 @@ struct Row {
     std::vector<Lookup> primary;
     std::vector<Join> adjacent;
 };
-struct Ray {
-    double x, y, z;
-};
 struct Projection {
     int face, width;
     std::vector<Row> rows;
@@ -93,8 +90,7 @@ struct Projection {
             double y = std::sin(phi), r = std::cos(phi);
             for (int i = 0; i < w; i++) {
                 double x = r * east[i], z = r * front[i];
-                // Local horizontal, image down and depth in rludfb order.
-                Ray p[6] = {{-z, -y, x}, {z, -y, -x}, {x, z, y}, {x, -z, -y}, {x, -y, z}, {-x, -y, -z}};
+                auto p = windfilm::faceRays(x,y,z);
                 int best = 0;
                 for (int k = 1; k < 6; k++)
                     if (p[k].z > p[best].z) best = k;

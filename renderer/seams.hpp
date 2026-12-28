@@ -8,6 +8,12 @@
 #include <vector>
 
 namespace windfilm {
+struct FaceRay { double x, y, z; };
+// Local horizontal, image down and depth in rludfb order.
+inline std::array<FaceRay,6> faceRays(double x, double y, double z) {
+    return {{{-z,-y,x}, {z,-y,-x}, {x,z,y}, {x,-z,-y}, {x,-y,z}, {-x,-y,-z}}};
+}
+
 // Integer face boundaries fall halfway between pixel centres. Compare two
 // bilinear samples along each shared ray before cross-fading the faces.
 class SeamAudit {
@@ -16,8 +22,7 @@ class SeamAudit {
     int size, active;
     Axis sample(const std::array<uint16_t,4>* pixels, int face, Axis ray) const {
         auto [x,y,z] = ray;
-        const Axis uv[] = {{-z,-y,x},{z,-y,-x},{x,z,y},{x,-z,-y},{x,-y,z},{-x,-y,-z}};
-        auto [u,v,w] = uv[face];
+        auto [u,v,w] = faceRays(x,y,z)[face];
         double sx = (size-1 + active*u/w)*.5, sy = (size-1 + active*v/w)*.5;
         int a = int(sx), b = int(sy);
         Axis rgb{};
