@@ -1,0 +1,93 @@
+#openTrip{margin:8px 0 0;display:block;color:#8cfbea;font:13px/1.6 "PingFang SC",sans-serif;white-space:nowrap}
+#openTrip:hover{color:white}
+#detail .addStop{color:#97ffed}
+.planning #openTrip,.planning #launchScout,.planning footer,.planning #message,.touch #openTrip kbd{display:none}
+#courseBar{position:absolute;inset:auto 0 0;z-index:3;padding:37px max(3vw,var(--cut-r) + 7px) max(15px,var(--cut-b)) max(3vw,var(--cut-l) + 7px);color:#eee6d6;white-space:nowrap;
+ font:14px/1.4 "PingFang SC",sans-serif;letter-spacing:.06em;background:linear-gradient(transparent,#02090fdb 26%,#02080df2 73%,#02080d)}
+#courseBar button{min-height:30px;outline-offset:1px}
+#courseBar button:disabled{color:#82909a;opacity:.7;cursor:default}
+#courseBar button:hover:enabled{color:white}
+#courseBar .courseHead,#courseBar .courseActions{display:flex;align-items:center;gap:22px}
+#courseStats{color:#91fae9;font:14px/1.4 Menlo,"PingFang SC",monospace}
+#closeTrip{margin-left:auto}
+#exampleTrip{color:#e6c382}
+#courseRow{position:relative;display:flex;align-items:center;min-height:43px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#7fb8af66 transparent;
+  pointer-events:auto;gap:28px;touch-action:pan-x;padding-block:2px}
+#courseRow p{margin:0;color:#e5e0d3;letter-spacing:.13em}
+#courseRow>div{position:relative;display:flex;align-items:center;gap:2px;flex-shrink:0;scroll-snap-align:start}
+#courseRow>div:not(:last-child):after{content:"";position:absolute;right:-22px;width:17px;border-bottom:1px dashed #91b3ac9c}
+#courseRow .passed{opacity:.58}
+.visitStop{display:flex;align-items:center;gap:9px}
+.visitStop i,.marker[data-via]:before,#coursePins span{color:#a2fff2;border:1px solid #94ffedc2;background:#032529d9;border-radius:50%;font:12px/1 Menlo,monospace;letter-spacing:0;
+  display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px}
+.visitStop i{cursor:grab;touch-action:none}
+#courseRow .focused .visitStop,#courseRow .insert .visitStop{color:#91fae9}
+#courseRow .focused i,#courseRow .insert i,.marker[data-via]:before,#coursePins span{background:#85f8e8;color:#042122;text-shadow:none;box-shadow:0 0 2px 1px #062525,0 0 13px #7dfbd654}
+#courseRow .insert{box-shadow:0 2px 0 #8afbea}
+#courseRow.reordering i{cursor:grabbing}
+#courseRow .removeStop{width:24px;font-size:18px;color:#8ba7a8}
+#courseHelp{margin-right:auto;letter-spacing:.08em;color:#91a9af;font-size:12px}
+#pauseTrip:before{content:"";display:inline-block;width:9px;height:9px;border:1px solid #a2c6c3;margin-right:7px;border-radius:50%;vertical-align:1px}
+#pauseTrip[aria-pressed=true]:before{background:#94ffea;box-shadow:inset 0 0 0 2px #0b2425}
+#pauseTrip[aria-pressed=true],#guideTrip{color:#94ffea}
+#walkTrip{padding-inline:16px;background:transparent;letter-spacing:.16em;border:1px solid #ffffff80;color:#fff;border-radius:24px;backdrop-filter:blur(6px)}
+#walkTrip:after{content:"　→"}
+#coursePins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#coursePins span{position:absolute;left:-11px;top:-12px}
+#coursePins .passed{opacity:.62}
+.marker[data-via]:before{content:attr(data-via);width:18px;height:18px;vertical-align:2px;font-size:11px;margin-right:5px}
+.marker[data-via] i,.marker.dot[data-via]:after{display:none}
+.marker[data-via]{color:#c4fff6;z-index:2}
+.marker.dot[data-via]:before{margin:0}
+#ui.off #courseRow{pointer-events:none}
+@media(max-width:985px),(max-height:569px){
+  #openTrip{font-size:12px}#openTrip kbd{display:none}
+  #courseBar{font-size:13px}#courseBar .courseActions,#courseBar .courseHead{gap:15px}
+  #courseHelp{font-size:0}
+}
+@media(max-width:680px){
+  #courseBar{font-size:12px;letter-spacing:.01em;padding-bottom:max(6px,var(--cut-b))}
+  #courseStats{font-size:11px;letter-spacing:0}
+  #courseBar .courseHead{gap:9px}#courseBar .courseActions{gap:0;justify-content:space-between}
+  #courseBar button{min-height:34px}
+  #courseHelp{display:none}
+  #walkTrip{padding-inline:9px}#walkTrip:after{content:""}
+  #courseRow{min-height:40px;gap:18px}
+  #courseRow>div:not(:last-child):after{width:11px;right:-13px}
+  #courseRow p{font-size:12px;letter-spacing:.02em}
+  .visitStop{gap:5px}
+  .planning #levels{bottom:max(155px,149px + var(--cut-b))}
+  #pauseTrip:before{margin-right:4px}
+}
+@media(max-width:486px){
+  #openTrip{margin:0;min-height:35px}
+  #trailLegend .free{display:none}
+  #ui #trailTools{gap:clamp(6px,2.3vw,11px)}
+  #ui.planning #trailTools,#ui.planning #other:has(.expanse)~#trailTools{top:max(52px,var(--cut-t) + 39px)}
+  .planning #trailLegend .free{display:inline}
+  #courseBar .courseHead{gap:4px}
+  #exampleTrip{overflow:hidden;text-overflow:ellipsis}
+  #closeTrip{flex-shrink:0}
+  #courseStats{max-width:58%;overflow:hidden;text-overflow:ellipsis}
+  #route{gap:7px;padding-inline:8px;max-width:98vw}
+  #route strong{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+  #route span{font-size:11px}#route i{flex-shrink:0}
+}
+@media(max-width:358px){
+  #trailLegend{display:none}#ui.planning #trailLegend{display:block}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #openTrip{margin:3px 0 0}
+  #courseBar{padding-block:23px max(4px,var(--cut-b));font-size:12px}
+  #courseBar button{min-height:26px}#courseStats{font-size:12px}
+  #courseRow{min-height:33px;padding-block:1px}
+  #ui.planning #levels{top:max(48px,3.2dvh + 37px);bottom:auto}
+}
+@media(max-width:486px) and (max-height:570px){
+  /* On short screens the floor selector shares a row with the compass.
+     Let the route and its reorder handles keep the space at the bottom. */
+  #ui.planning:has(#levels:not([hidden])) #trailTools{left:max(3vw,var(--cut-l) + 7px);width:auto}
+  #ui.planning:has(#levels:not([hidden])) #trailLegend{display:none}
+  #ui.planning #levels{left:auto;right:max(3vw,var(--cut-r) + 7px);transform:none;
+    top:max(52px,var(--cut-t) + 39px);bottom:auto;gap:clamp(9px,3vw,14px)}
+}

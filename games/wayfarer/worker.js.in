@@ -1,0 +1,48 @@
+// The cache contains only the game release. It is per installation path.
+// No user photos, save data or arbitrary requests ever enter this cache.
+'use strict';
+const directory=self.registration.scope;
+const files=__GAME_FILES__;
+const prefix='windworld/wayfarer/'+directory+'@';
+const name=prefix+'__GAME_VERSION__';
+const urls=Object.keys(files).map(f=>new URL(f,directory).href);
+const page=new URL('index.html',directory).href;
+async function install(){
+  // Stage the new release without touching the one backing an open journey.
+  const fresh=await caches.open(name);
+  try{
+    for(const file of Object.keys(files)){
+      const url=new URL(file,directory).href;
+      const response=await fetch(url,{cache:'reload',credentials:'same-origin',integrity:files[file]});
+      if(!response.ok||response.redirected)throw Error('无法离线保存 '+file);
+      await fresh.put(url,response);
+    }
+  }catch(error){
+    await caches.delete(name);throw error;
+  }
+}
+self.addEventListener('install',event=>event.waitUntil(install()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==name)await caches.delete(key);
+  await self.clients.claim();
+})()));
+self.addEventListener('message',event=>{
+  if(event.data==='apply-update')event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('fetch',event=>{
+  const r=event.request;
+  if(r.method!=='GET')return;
+  const url=new URL(r.url);
+  url.hash='';url.search='';
+  const key=url.href===directory?page:url.href;
+  if(!urls.includes(key))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(name);
+    const response=await cache.match(key);
+    if(response)return response;
+    // A browser may evict website data under storage pressure.
+    const live=await fetch(r);
+    if(live.ok&&!live.redirected&&r.url===key)await cache.put(key,live.clone());
+    return live;
+  })());
+});

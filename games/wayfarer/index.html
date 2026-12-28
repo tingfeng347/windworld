@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091623">
+<title>行灯记 · WindWorld</title>
+<link rel="icon" href="data:image/png;base64,@@miniIcon@@">
+<style>
+:root{--ink:#eaf1ff;--paper:#f7eedc;color-scheme:dark;font-family:"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#020409;color:var(--paper);user-select:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab;outline:none}
+canvas:active{cursor:grabbing}
+button{background:none;color:inherit;cursor:pointer;border:none;font:inherit;padding:0;letter-spacing:inherit}
+button:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+button:hover{color:var(--ink)}
+[hidden]{display:none!important}
+@@foyerCss@@
+@@openingCss@@
+</style>
+</head>
+<body class="dawn">
+<canvas tabindex="-1" aria-label="行灯记，三维探索世界"></canvas>
+<section id="foyer" aria-label="行灯记 · 主菜单" aria-busy="true" data-page="home">
+  <div id="frontColumn">
+    <h1 aria-label="行灯记">
+      <svg id="wordmark" viewBox="0 0 399 132" aria-hidden="true" fill="currentColor">
+        <g transform="translate(4 3) rotate(-4 60 60)">
+          <path d="M44 6Q50 6 55 15Q49 17 41 25Q26 38 5 43Q23 32 36 16Q43 9 40 6Z M43 32Q48 30 55 40Q48 42 35 56L30 60Q36 64 34 74L30 106Q29 115 26 119Q21 116 21 106Q25 86 26 64Q14 73 0 77Q32 53 43 32Z"/>
+          <path d="M67 18Q82 18 101 13Q106 12 112 18Q109 22 95 22L72 25Q66 24 62 19Z M52 49Q69 48 106 44Q117 42 121 49Q116 52 94 51Q90 83 88 101Q86 117 78 120L61 103Q77 109 78 102Q83 82 84 52Q69 53 59 56Q52 56 48 50Z"/>
+        </g>
+        <g transform="translate(134 6) rotate(-5 57 56)">
+          <path d="M10 40Q20 58 12 69Q8 75 5 68Q4 64 7 56Z M49 31Q59 31 59 40L38 55L35 63Q51 70 50 81Q49 87 43 82L33 68Q25 91 0 111Q15 89 22 69Q32 28 27 8Q34 8 39 14L36 49Q48 38 49 31Z"/>
+          <path d="M59 22Q74 22 107 17Q117 15 121 22Q117 26 87 26Q92 29 91 36L86 99Q85 111 76 115L57 97Q73 102 76 99Q82 71 80 27L65 30Q60 30 54 24Z"/>
+        </g>
+        <g transform="translate(259 4) rotate(-4 60 57)">
+          <path d="M23 8Q44 14 41 26Q39 30 35 27Q29 19 23 8Z M2 52L28 44Q32 43 37 49Q31 64 30 87L51 71Q39 90 27 101Q22 107 18 96Q23 87 25 54L10 60Q5 59 1 53Z"/>
+          <path d="M55 23Q72 22 95 17Q101 17 106 24Q100 33 96 52Q100 57 95 59Q82 59 64 62Q57 94 63 100Q75 106 102 99Q109 97 114 77Q115 94 119 101Q120 108 109 109Q79 115 62 109Q50 105 53 84L56 60L54 51L65 55L87 52L93 26Q83 26 63 31Q57 29 51 24Z"/>
+        </g>
+        <g fill="#e5704e" transform="translate(382 20) rotate(4)">
+          <path fill-rule="evenodd" d="M1 0L15 1L14 31L0 32Z M3 3V29H12V4Z"/>
+          <path d="M7 4H8V8H11V9H4V8H7Z M5 10H6V18H5ZM9 10H10V18H9ZM7 11H8V17H7ZM4 19H11V20H4ZM7 21H8V27H7ZM5 22H6V25H5ZM9 22H10V25H9Z"/>
+        </g>
+      </svg>
+    </h1>
+    <div id="frontDeck">
+      <div id="frontActions" role="group" aria-label="旅程"></div>
+      <div id="kindle" role="status">
+        <svg viewBox="0 0 42 60" width="32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 15V10A7 7 0 1 1 28 10V15M10 15H32L39 22H3ZM7 24L10 46H32L35 24M12 50H30M21 51V57"/>
+          <path d="M21 25Q21 35 14 35Q21 35 21 44Q21 35 28 35Q21 35 21 25Z" fill="currentColor"/>
+        </svg>
+        <div>正在展开山河<i></i></div>
+      </div>
+    </div>
+    <small id="frontStatus" role="status"></small>
+  </div>
+  <div id="frontUtility">
+    <button id="frontOffline" hidden>离线</button>
+    <button title="游戏声音　N" id="frontAudio"></button>
+    <button title="切换画风　T" id="frontStyle"></button>
+    <button title="全屏　F" id="frontFull" hidden></button>
+  </div>
+  <div id="frontHint">WindWorld</div>
+</section>
+<div id="snowCurtain" aria-hidden="true">
+  <picture class="dawnView">
+    <source media="(max-aspect-ratio:27/50)" srcset="data:image/webp;base64,@@dawnTall@@">
+    <source media="(max-aspect-ratio:41/50)" srcset="data:image/webp;base64,@@dawnPortrait@@">
+    <source media="(max-aspect-ratio:49/40)" srcset="data:image/webp;base64,@@dawnSquare@@">
+    <source media="(min-aspect-ratio:2/1)" srcset="data:image/webp;base64,@@dawnCinema@@">
+    <img src="data:image/webp;base64,@@dawnWide@@" alt="" fetchpriority="high">
+  </picture>
+  <i></i><i></i><i></i>
+  <picture class="snowRidge">
+    <source media="(max-aspect-ratio:27/50)" srcset="data:image/webp;base64,@@snowTall@@">
+    <source media="(max-aspect-ratio:41/50)" srcset="data:image/webp;base64,@@snowPortrait@@">
+    <source media="(max-aspect-ratio:49/40)" srcset="data:image/webp;base64,@@snowSquare@@">
+    <source media="(min-aspect-ratio:2/1)" srcset="data:image/webp;base64,@@snowCinema@@">
+    <img src="data:image/webp;base64,@@snowWide@@" alt="" fetchpriority="high">
+  </picture>
+</div>
+<!-- The controls below are used only after the ridge and lantern have painted. -->
+<style>
+#ui{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 4px #000,0 0 9px #020409;transition:opacity .3s}
+#ui button{pointer-events:auto;text-shadow:inherit}
+#ui.off{opacity:0}
+#ui.off button{pointer-events:none}
+header,footer{position:absolute;width:100%;display:flex;align-items:center;justify-content:space-between;letter-spacing:.12em}
+header{align-items:flex-start;top:0;padding:25px 3vw 52px;background:linear-gradient(#01040ae8,transparent)}
+#place{display:flex;align-items:center;gap:15px}
+#title{font-size:clamp(20px,1.75vw,33px);letter-spacing:.21em}
+#here{color:#e4dfd2;font-size:15px}
+#worldNum,#position,#status,#count,kbd,#orientation,.marker i,#detail small,.serial{font:12px/1.6 Menlo,Consolas,monospace;letter-spacing:.09em}
+#worldNum,#count,.serial{color:var(--ink)}
+#position{margin-top:5px;color:#b9c3cd}
+nav{display:flex;gap:clamp(12px,1.65vw,25px);align-items:center;font:14px "PingFang SC",sans-serif;letter-spacing:.06em}
+#orientation{position:absolute;top:25px;left:50%;transform:translateX(-50%);text-align:center;white-space:pre;color:#dde1df}
+#route{position:absolute;left:50%;top:56px;transform:translateX(-50%);display:flex;align-items:center;gap:13px;white-space:nowrap;
+background:linear-gradient(90deg,transparent,#021414cf 25%,#021414bf 75%,transparent);padding:6px 34px;letter-spacing:.08em}
+#route strong{font-size:16px;font-weight:600}
+#route span{font:13px Menlo,Consolas,monospace;color:#86fff1}
+#route i,.marker.me:before{display:inline-block;width:13px;height:16px;clip-path:polygon(50% 0,100% 100%,50% 73%,0 100%);
+background:#87fff3;transform:rotate(var(--bearing));transform-origin:50% 55%}
+.marker.me:before{content:"";transform:rotate(var(--direction));margin:0 6px -2px 0}
+.marker.chosen{color:#87fff3!important;background:#021f29da;outline:1px solid #87fff364;padding:1px 6px}
+#detail p{font:13px/1.74 "PingFang SC",sans-serif;letter-spacing:.06em;max-width:min(345px,78vw);color:#eee7d4;margin:9px 0 14px}
+#readout{position:absolute;inset:auto 0 0}
+footer{position:relative;background:linear-gradient(transparent,#01050ae0);padding:48px 3vw 19px;font:13px/1.85 "PingFang SC",sans-serif;letter-spacing:.04em;gap:12px;color:#eeeade}
+kbd{color:var(--ink);white-space:nowrap}
+#help{opacity:.93;transition:opacity 1s;text-wrap:balance}#help>span{white-space:nowrap;display:inline-block}#help.quiet{opacity:.25}
+#status{white-space:nowrap;color:#cad2d6}
+#prompt,#message{position:absolute;width:100%;text-align:center;letter-spacing:.18em;transition:opacity .4s;pointer-events:none}
+#prompt{bottom:max(11dvh,100% - 36px);font-size:16px;text-wrap:balance}
+#message small,#prompt{word-break:keep-all;overflow-wrap:anywhere}
+#message{top:14%;font-size:21px;opacity:0}
+#message small{display:block;text-wrap:balance;font-size:15px;letter-spacing:.08em;margin:9px auto;max-width:84%;line-height:1.8}
+#message.show{opacity:1}
+#message.sky{top:auto;bottom:9%;font-size:clamp(20px,2vw,32px);letter-spacing:.27em;
+  padding:27px 12px 16px;background:linear-gradient(transparent,#03060b6b 52%,transparent)}
+#message.sky small{font-size:clamp(14px,1.14vw,19px);max-width:min(88vw,48em);text-wrap:balance}
+#markers{position:absolute;inset:0;isolation:isolate}
+.marker{position:absolute;left:0;top:0;transform:translate(calc(-50% + var(--side)),calc(-50% + var(--lift)));font-size:14px;white-space:nowrap;letter-spacing:.08em;line-height:1.45;font-weight:600;color:#fff6e4}
+.marker{text-shadow:0 0 2px #000,1px 1px 2px #000,0 0 7px #000!important}
+
+.marker i{color:#ffc877;font-style:normal;margin-right:5px}
+.marker.found i,.marker.me{color:var(--ink)}
+.marker.pin{color:#fff1ab!important;font-size:13px;background:#142130d4;padding:2px 6px;border:1px solid #fff1ab7d}
+.marker.pin:before{content:"+";font:bold 15px Menlo,monospace;margin-right:5px}
+.marker:after{content:"";position:absolute;bottom:calc(50% + var(--lift));left:calc(50% - var(--side));height:var(--line,11px);width:1px;background:currentColor;opacity:.69;pointer-events:none;transform-origin:bottom;transform:rotate(var(--leader))}
+.marker:not(.dot){z-index:1}
+.marker.dot{width:19px;height:19px;font-size:0;line-height:0}
+.marker.dot i{display:none}
+.marker.dot:after{width:6px;height:6px;bottom:6px;left:6px;border-radius:50%;background:#f9d279;box-shadow:0 0 0 1px #17111c,0 0 5px #141b26;opacity:.98}
+.marker.found.dot:after{background:var(--ink)}
+.marker.dot:hover:after{background:white;scale:1.36}
+.marker.chosen{z-index:2}
+.marker.me{font-size:15px;pointer-events:none}
+#detail{pointer-events:auto;position:absolute;left:3vw;bottom:13%;min-width:240px;padding:16px 23px 15px 17px;border-left:1px solid var(--ink);background:linear-gradient(90deg,#03070af5 0%,#03070ad9 80%,transparent);letter-spacing:.08em}
+#detail strong{display:block;font-size:21px;margin:0 0 5px}
+#detail small{color:#c1c8ca}
+#detail div{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;font:14px "PingFang SC",sans-serif}
+#detail button{color:var(--ink)}
+#other{position:absolute;right:3vw;top:17%;display:grid;gap:16px;font-size:15px;text-align:right;letter-spacing:.1em}
+#other button{opacity:.78;text-align:right}
+#other button.selected,#other button:hover{opacity:1;color:var(--ink)}
+@@foliosCss@@
+@@mapreaderCss@@
+#error:empty{display:none}
+#error .fallback{display:flex;gap:18px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+#error{position:fixed;inset:0;z-index:99;align-content:center;background:#020409;color:#ffda96;display:grid;place-items:center;text-align:center;white-space:pre-line;font:16px/2 Menlo,monospace;padding:10vw}
+@media(max-width:1020px){
+  #orientation,#position,#status{display:none}nav{gap:10px}#here{display:none}
+  #other{font-size:13px}footer{font-size:11px}#panel .tabs{gap:10px}.marker{font-size:12px}
+}
+@@touchCss@@
+@@footstepsCss@@
+@@photographyCss@@
+@@orielCss@@
+@@scoutCss@@
+@@vaultCss@@
+@@albumCss@@
+@@workshopCss@@
+@@journeyCss@@
+@@postCss@@
+@@plannerCss@@
+@@paradeCss@@
+@@controllerCss@@
+@@chartCss@@
+#other button.airline,#detail .airline,.marker.station i{color:#ffc2e7}
+#other .airline{margin-top:7px}
+.airline:before{content:"~  ";font-family:Menlo,monospace}
+.touch #palm #touchFly{grid-column:1/-1;color:#ffc2e7}
+@media(max-width:675px) and (min-height:511px){
+  .touch #ui:has(#touchFly:not([hidden])) #prompt{bottom:255px}
+}
+@media(max-width:520px){
+  #other{gap:2.2vw}#other .airline{margin-top:0}
+  #other button{font-size:clamp(10px,2.8vw,12px);letter-spacing:0}
+  #detail div{gap:4px 12px}
+}
+</style>
+<div id="ui" hidden>
+  <header>
+    <div><div id="place"><span id="worldNum"></span><span id="title"></span><span id="here"></span></div><div id="position"></div></div>
+    <div id="orientation"></div><div id="route" hidden><i></i><strong></strong><span></span></div>
+    <nav><button id="count" title="查看四境行灯与旅程　0" aria-label="旅程"><span></span></button><button id="sound" aria-pressed="false"><kbd>N</kbd> <span>开声</span></button><button id="style"><kbd>T</kbd> <span>切到 ASCII</span></button><button id="atlas"><kbd>M</kbd> 舆图</button><button id="camera"><kbd>B</kbd> 取景</button><button id="journal"><kbd>J</kbd> 游记</button><button id="satchel" title="行囊 · 快捷操作" aria-label="行囊"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 5V4a4 3 0 0 1 8 0v1M4 11q0-6 8-6t8 6v10H4ZM4 11l8 3 8-3M12 11v6M1 14v5M23 14v5"/></svg></button><button id="bag"><kbd>P</kbd> 设置</button></nav>
+  </header>
+  <div id="message"><span></span><small></small></div>
+  <button id="lastPrint" hidden><img alt=""><span></span></button>
+  <div id="markers"></div><div id="other" hidden></div>
+  <aside id="trailTools" hidden>
+    <button id="north" title="正北朝上" aria-label="将立体舆图旋至正北">
+      <svg viewBox="-30 -30 60 60" aria-hidden="true">
+        <circle r="26" stroke="currentColor" opacity=".42"/>
+        <circle r="22" stroke="currentColor" stroke-width="3" stroke-dasharray=".65 5.11" opacity=".69"/>
+        <path d="M0-29v6 M0 29v-6 M-29 0h6 M29 0h-6" stroke="currentColor"/>
+        <g id="needle"><path d="M0-21L5 3L0 0L-5 3Z" fill="#fff0c3"/><path d="M0 18L4 4L0 2L-4 4Z" fill="currentColor"/><circle r="2.2" fill="currentColor"/></g>
+      </svg>
+      <span>北</span>
+    </button>
+    <div id="trailLegend"><span id="hikes"></span><span class="free">未走</span></div>
+    <div id="trailButtons"><button id="newRoad">找新路</button><button id="refit">全境</button></div>
+    <button id="openTrip" title="在这张舆图上安排行程"><kbd>7　</kbd><span>排路线</span></button>
+    <button id="openFair" title="在灯上画一笔，再把它送入夜空"><kbd>8　</kbd>放天灯</button>
+    <button id="launchScout" title="从旅人肩上放飞纸鹤"><kbd>Z　</kbd>放飞纸鹤</button>
+  </aside>
+  <div id="coursePins" aria-hidden="true" hidden></div>
+  <section id="courseBar" aria-label="自选路线" hidden>
+    <div class="courseHead">
+      <span id="courseStats" role="status"></span>
+      <button id="exampleTrip"></button>
+      <button id="closeTrip" title="收好路线，回到舆图">收好</button>
+    </div>
+    <div id="courseRow" role="list" aria-label="途经的站点"></div>
+    <div class="courseActions">
+      <button id="undoTrip" title="撤销上一步　Backspace">撤回</button>
+      <button id="reverseTrip">反向</button>
+      <button id="clearTrip">清空</button>
+      <small id="courseHelp"></small>
+      <button id="pauseTrip" aria-pressed="false">每站停</button>
+      <button id="guideTrip" title="只开引路灯，自己走　空格">只引路</button>
+      <button id="walkTrip" title="沿路漫游　G">漫游</button>
+    </div>
+  </section>
+  <div id="levels" role="group" aria-label="舆图楼层" hidden></div>
+  <div id="vaultTools" hidden>
+    <button id="leaveVault" title="返回地表 K">返回地表</button>
+    <button id="guideMate" title="寻踪或结束带路 C" hidden><kbd>C</kbd> <span></span></button>
+    <button id="seeMate" title="观察向导 Y" hidden><kbd>Y</kbd> <span></span></button>
+    <button id="viewRelic" title="环视 Q"><kbd>Q</kbd> <span></span></button>
+  </div>
+  <button id="askHost" hidden><kbd>回车</kbd><span></span></button>
+  <div id="detail" hidden></div>
+  <div id="readout">
+    <footer><div id="help"></div><div id="status"></div></footer>
+    <div id="prompt"></div>
+  </div>
+  <div id="stick" role="application" aria-label="移动摇杆"><i></i></div>
+  <div id="palm">
+    <button data-k="e" id="touchAction">调查</button>
+    <button data-k=" " id="touchGuide">引路</button>
+    <button data-k="g" id="touchGo">漫游</button>
+    <button data-k="q" id="touchWatch" hidden>观察</button>
+    <button data-k="y" id="touchFly" hidden>乘坐</button>
+    <button data-k="z" id="touchScout">纸鹤</button>
+    <button data-k="f" id="touchFp">第一人称</button>
+  </div>
+  <div id="panel" role="dialog" aria-modal="true" aria-label="行灯记 · 游记与设置" tabindex="-1" hidden></div>
+</div>
+<div id="error" role="status" aria-live="polite"></div>
+<div id="stickPointer" aria-hidden="true" hidden></div>
+<div id="padCaption" hidden></div>
+<section id="skyChart" aria-label="四境星图" role="dialog" aria-modal="true" hidden>
+  <div id="chartWindow" tabindex="0" aria-label="拖动旋转，滚轮或双指缩放，双指平移"></div>
+  <div id="chartLabels"></div>
+  <button id="chartTarget" title="前往此处" hidden></button>
+  <div class="chartBand">
+    <button id="chartAcross" title="返回总图" hidden>总图</button>
+    <h2 id="chartHeading">四境星图</h2>
+    <button id="chartReset" title="复位　R" aria-label="复位">
+      <span>复位</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5V10h6M4.2 10a8 8 0 1 1 .85 6.1"/></svg>
+    </button>
+    <button id="chartQuiet" title="隐藏界面　H" aria-label="隐藏界面">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-1 22 12Q12 25 2 12ZM9 12a3 3 0 1 1 6 0 3 3 0 1 1-6 0"/></svg>
+    </button>
+    <button id="chartStyle" title="更换画风　T">切到 ASCII</button>
+    <button id="chartBack" title="收起星图　9">返回标题</button>
+  </div>
+  <div id="chartDive" hidden>
+    <div class="chartPager"><button id="chartPrev" aria-label="上一境">‹</button><button id="chartMap">立体舆图</button><button id="chartNext" aria-label="下一境">›</button></div>
+    <div id="chartAreas">
+      <button><strong></strong><small></small></button><button><strong></strong><small></small></button><button><strong></strong><small></small></button>
+    </div>
+  </div>
+  <div id="chartNote"></div>
+</section>
+<div id="chartTransit" role="status" hidden><span></span></div>
+<div id="paperFade" class="clear"></div>
+<section id="skyFair" aria-label="绘灯夜游" hidden>
+  <div class="fairHead">
+    <strong id="fairName"></strong><span id="fairMeasure"></span>
+    <button data-fair="n" id="fairSound">开声</button><button data-fair="t" id="fairMode">ASCII</button>
+    <button data-fair="x">拍照</button><button data-fair="escape" id="fairClose">返回</button>
+  </div>
+  <div class="fairFoot">
+    <div id="fairHint" role="status"></div>
+    <div id="paperTools">
+      <div id="dyes" role="group" aria-label="纸色"></div>
+      <button data-fair="c" title="换一种底纹 C" id="fairMotif"></button>
+      <button data-fair="backspace" id="fairUndo">撤笔</button>
+      <button data-fair="r" id="fairClear">素纸</button>
+      <button data-fair=" " id="letGo" class="fairPrimary"><kbd>空格　</kbd>放灯</button>
+    </div>
+    <div id="airTools" hidden>
+      <button data-fair="f" id="fairLens">换视角</button>
+      <button data-fair=" " id="fairPause">停一停</button>
+      <button data-fair="r">重画</button>
+      <button data-fair="h">藏界面</button>
+    </div>
+  </div>
+</section>
+<section id="paperHUD" aria-label="纸鹤探路" hidden>
+  <div class="paperTop"><strong id="paperMode">纸鹤探路</strong><span id="paperHeight"></span>
+    <button id="paperStyle" data-key="t">ASCII</button>
+    <button id="paperView" data-key="f">第一人称</button>
+    <button data-key="b">取景</button>
+    <button data-key="x">拍照</button>
+    <button data-key="z">收回 <kbd>Z</kbd></button>
+  </div>
+  <div id="paperTarget" hidden></div>
+  <div class="paperBottom">
+    <button data-key="e" id="paperPin"><kbd>E</kbd> 标记　<strong id="paperDestination"></strong><span id="paperDistance"></span></button>
+    <span><kbd>WASD</kbd> 飞行　 <kbd>Shift</kbd> 疾飞　 <kbd>空格</kbd> 升　 <kbd>C</kbd> 降　 拖动环视　 滚轮远近　 <kbd>F</kbd> 切换人称</span>
+  </div>
+  <div class="paperClimb"><button data-height="1">上升</button><button data-height="-1">下降</button></div>
+</section>
+<section id="chat" aria-label="工坊来客" role="dialog" aria-modal="true" tabindex="-1" hidden>
+  <div class="chat-tools">
+    <button id="chatMode">ASCII</button><button id="chatShot">拍照</button>
+    <button id="chatExit">告辞 <kbd>Esc</kbd></button>
+  </div>
+  <div class="chat-lines">
+    <div class="chat-name"><strong id="chatBy"></strong><i></i><span id="chatCount"></span></div>
+    <p id="chatText" aria-live="polite"></p>
+    <div class="chat-options">
+      <button id="chatPrimary"><span></span> <kbd>回车</kbd></button>
+      <button id="chatReceipt">重温回信</button>
+      <button id="chatTask"></button>
+    </div>
+  </div>
+</section>
+<section id="workbench" aria-label="旅人来信" hidden>
+  <div id="deskBar">
+    <strong id="deskName"></strong><button data-desk="t" id="deskMode"></button>
+    <button data-desk="x" id="deskShot">拍照</button><button data-desk="e">返回</button>
+  </div>
+  <div id="deskControls">
+    <span id="deskHint"></span><button id="deskHold"></button>
+    <div id="deskProgress"><i id="deskTrack"></i></div>
+    <small>按住空格　·　回车代做　·　E 返回</small>
+  </div>
+  <div id="letter" role="status" hidden>
+    <strong id="letterName"></strong><p id="letterLine"></p>
+    <span id="letterFrom"></span><span id="letterCount"></span>
+    <button id="sendOn">去送信</button><button data-desk="r">再试一次</button><button data-desk="e">收好</button>
+  </div>
+</section>
+<section id="glass" aria-label="景盘" hidden>
+  <div class="dialTop"><span id="glassRegion"></span><strong id="glassName"></strong>
+    <button data-turn="t" id="glassStyle">切到 ASCII</button><button data-turn="x">拍照</button>
+    <button data-turn="e" title="Esc">返回</button></div>
+  <div class="dialBottom">
+    <p><span id="glassStatus" aria-live="polite"></span><span id="glassProgress"></span></p>
+    <div id="glassPlay">
+      <button data-turn="a" aria-label="逆时针转一格">↶ <kbd>A</kbd></button>
+      <button data-turn="1" id="ring0">内环</button>
+      <button data-turn="2" id="ring1">中环</button>
+      <button data-turn="3" id="ring2">外环</button>
+      <button data-turn="d" aria-label="顺时针转一格"><kbd>D</kbd> ↷</button>
+      <button data-turn=" " title="空格">对齐一环</button>
+    </div>
+    <div id="glassSolved">
+      <button data-turn="l" id="glassLight"></button><button data-turn="r">重拼</button>
+    </div>
+  </div>
+</section>
+<section id="studio" aria-label="取景" hidden>
+  <div id="frameLines"></div><div id="reticle" hidden></div>
+  <div id="studioTop">
+    <strong>取景</strong><span id="sceneLabel"></span>
+    <button data-key="t" id="switchFilm">切到 ASCII</button>
+    <button data-key="c" id="cropFormat" title="切换画幅 C">原幅</button>
+    <button data-key="g" id="ruleOfThirds">九宫格</button>
+    <button data-key="i" id="actorVisibility">隐去旅人</button>
+    <button data-key="x" id="shutter"><kbd>X</kbd> 拍照</button>
+    <button data-key="b" id="leaveCamera">返回 <kbd>B</kbd></button>
+  </div>
+  <div id="studioBottom">
+    <small><span id="negative"></span>　<kbd>WASD</kbd> 移动　<kbd>Q E</kbd> 升降　<kbd>Shift</kbd> 加速<br>拖动环视　右拖平移　滚轮变焦　点画面对焦　<kbd>H</kbd> 隐藏</small>
+    <div id="dials">
+      <div id="lensControl">
+        <span>视角</span><button data-key="-" aria-label="广角">−</button>
+        <button data-key="r" id="resetShot">复位 <kbd>R</kbd></button>
+        <button data-key="=" aria-label="长焦">＋</button><output id="viewAngle"></output>
+      </div>
+      <label>曝光<input id="ev" type="range" min="-2" max="2" step=".1"><output id="exposureValue"></output></label>
+      <label id="blurLine">虚化<input id="aperture" type="range" min="0" max="1" step=".01"><output id="apertureValue"></output></label>
+    </div>
+  </div>
+  <div id="lift"><button data-lift="1">升起</button><button data-lift="-1">下降</button></div>
+  <div id="assign" hidden>
+    <div><strong id="subjectName"></strong><small role="status" id="compositionHint"></small></div>
+    <button data-key=" " id="arrangePrint"><kbd>空格</kbd> 辅助构图</button>
+    <button data-key="enter" id="savePrint"><kbd>回车</kbd> <span>收录</span></button>
+  </div>
+  <div id="cameraNotice" role="status"></div>
+</section>
+<script>
+let canvas=document.querySelector('canvas');
+@@backend@@
+const shader=`@@palette@@
+@@wgsl@@
+@@engravingWGSL@@
+@@lamplightWGSL@@
+@@chartWGSL@@
+@@orielWGSL@@
+@@daylightWGSL@@
+@@wildWGSL@@
+@@trailmatesWGSL@@
+@@keepersWGSL@@
+@@courtWGSL@@
+@@paradeWGSL@@
+@@starsWGSL@@
+@@workshopWGSL@@
+@@weatherWGSL@@
+@@real@@
+@@vaultWGSL@@
+@@optics@@`;
+const chartData='@@chartMesh@@';
+const lanternData='@@lampMesh@@';
+const paradeData='@@paradeMesh@@',lanternRanges=@@paradeRanges@@;
+const gaitData='@@gait@@',worlds=@@maps@@;
+@@game@@
+@@court@@
+@@wilds@@
+@@workshop@@
+@@post@@
+@@bearing@@
+@@footsteps@@
+@@itinerary@@
+@@brush@@
+@@parade@@
+@@oriel@@
+@@ride@@
+@@scout@@
+@@vault@@
+@@photography@@
+@@album@@
+@@profile@@
+@@ui@@
+@@planner@@
+@@touch@@
+@@mapreader@@
+@@compass@@
+@@folios@@
+const materials=@@materialIds@@;
+const recordings=@@recordings@@;
+@@soundscape@@
+@@lighting@@
+@@camera@@
+@@scarf@@
+@@trailmates@@
+@@weather@@
+@@tracks@@
+@@events@@
+@@wildlife@@
+@@nightfall@@
+@@batches@@
+@@lamplight@@
+@@chart@@
+@@chartinput@@
+@@journey@@
+@@packing@@
+@@foyer@@
+@@controller@@
+@@offline@@
+const glPayload='@@glStages@@';
+@@windgl@@
+@@graphics@@
+@@runtime@@
+</script>
+</body></html>

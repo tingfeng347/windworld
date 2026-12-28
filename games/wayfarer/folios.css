@@ -1,0 +1,212 @@
+#ui.open>:not(#panel){visibility:hidden}
+#panel{position:absolute;inset:0;overflow:auto;pointer-events:auto;outline:none;text-shadow:none;
+  background:linear-gradient(96deg,#050e19f9,#071621eb 42%,#091725ef 75%,#050e1bf5);
+  -webkit-backdrop-filter:blur(11px);backdrop-filter:blur(11px);font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#eadfce;
+  display:grid;align-items:center;letter-spacing:.055em;scrollbar-color:#405061 transparent}
+/* The folio fills the game viewport. Only the page contents scroll. */
+#panel:not([data-kind=satchel]){grid-template:minmax(0,1fr)/minmax(0,1fr);align-items:stretch;overflow:clip}
+.folio{
+  --edge:clamp(12px,2vw,58px);--rim:clamp(6px,1.6dvh,30px);
+  --type:clamp(14px,min(1.04vw,1.79dvh),23px);
+  --bar:clamp(8px,1.35dvh,23px);
+  min-width:0;min-height:0;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);
+  padding:max(var(--rim),var(--cut-t) + 5px) max(var(--edge),var(--cut-r) + 9px)
+    max(var(--rim),var(--cut-b) + 7px) max(var(--edge),var(--cut-l) + 9px);
+  font-size:var(--type)
+}
+.folio-top,.folio-tools{display:flex;gap:clamp(16px,3.4vw,80px);white-space:nowrap}
+.folio-top{border-bottom:1px solid #ffedb940}
+.folio-top .mast,.folder h1,.folder h2,.notes strong{font-family:"Songti SC","Noto Serif CJK SC",serif}
+.folio-top .mast{letter-spacing:.29em;color:#ffe9c1;font-size:2em;font-weight:500;line-height:1.4;padding-bottom:var(--bar)}
+.folio-tools{margin-left:auto;gap:clamp(18px,2.2vw,48px)}
+#panel button{transition:color .15s;position:relative;font-size:var(--type,14px);line-height:1.7;color:#b2bfc5;white-space:nowrap}
+#panel .folio-top button{display:flex;align-items:center;justify-content:center;gap:.68em;padding-bottom:var(--bar)}
+#panel .folio-top .back{color:#ddd7c9}
+.escapeHint{font: .88em Menlo,Consolas,monospace;opacity:.85}
+#panel button:hover,#panel .selected,#panel .folio-top .back:hover{color:var(--ink)}
+#panel button:focus-visible{outline-offset:1px}
+#panel .folio-top button.selected:after{content:"";position:absolute;height:1px;left:0;right:0;bottom:-1px;background:var(--ink)}
+.spread{display:grid;grid-template:minmax(0,1fr)/33.5% minmax(0,1fr);column-gap:clamp(26px,4vw,98px);
+  padding-top:clamp(16px,2.9dvh,48px);min-height:0}
+.folder,.leaf{display:flex;flex-direction:column;min-width:0;min-height:0}
+.leaf,.notes,.lamp-paths,.read{overflow:auto;scrollbar-width:thin;scrollbar-color:#405965 transparent;overscroll-behavior:contain}
+.leaf:focus{outline:none}
+.chapterNo,.legend,.read p,.regions span,.catalog span,.page-actions span,.option output,.storage p{
+  font:calc(var(--type) - 2px)/1.8 Menlo,Consolas,"PingFang SC",sans-serif;letter-spacing:.08em;color:#9cabb2}
+.chapterNo{color:var(--ink)}
+.folder .legend{display:flex;flex-wrap:wrap;column-gap:2em}
+.folder .legend span{white-space:nowrap}
+.folder h1,.folder h2{letter-spacing:.17em;font-weight:500;margin:.16em 0 .22em;font-size:2.36em}
+.folder h2{font-size:1.48em;margin-top:0}
+.read{padding-top:.85em;border-top:1px solid #ffedb929;max-height:31%;flex:none}
+/* Don't shift the touch targets when a new description wraps. The
+   flex basis only applies beside the list, not in the stacked phone grid. */
+#panel[data-kind=journal] .folder .read{flex-basis:5.48em}
+@media (min-width:741px) and (min-height:541px) and (aspect-ratio>9/10){
+ #panel[data-kind=journal] .folder .read{padding-top:.45em}
+ #panel[data-kind=journal] .folder h2{font-size:1.31em;line-height:1.26;margin-bottom:.08em}
+ #panel[data-kind=journal] .folder .read p{font-size:1em;line-height:1.59}
+ #panel[data-kind=journal] .folder .chart{margin-block:5px}
+}
+.read p{text-wrap:pretty;color:#d9d1c1;font:1.07em/1.87 "Songti SC","Noto Serif CJK SC",serif;margin:0;letter-spacing:.086em}
+.stamps{display:flex;align-items:center;gap:.65em;margin-top:.72em;flex-wrap:wrap}
+#panel .stamps button{color:#9fb0b8;display:grid;place-items:center;width:2.15em;height:2.15em}
+.stamps svg{width:100%;aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linejoin:round;stroke-linecap:round;border:1px dashed #d4d4ce63;border-radius:50%}
+#panel .stamps button.owned,#panel .stamps button:hover{color:var(--enamel)}
+.stamps .owned svg{border:1px solid var(--enamel);box-shadow:inset 0 0 0 2px #18202a,inset 0 0 0 3px #e8c69093}
+.stamps span{margin-left:5px}
+.chart{position:relative;margin:8px 0;flex:1;min-height:0}
+.drawing{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.drawing .frame,.drawing .ticks{stroke:#f4d99e6b;stroke-width:.45}
+.drawing .inner,.drawing .axes{stroke:#f4d99e31;stroke-width:.4;stroke-dasharray:1 2}
+.drawing .north{fill:#f4d99ecf}
+.drawing .trail{stroke:#a3bdc556;stroke-width:.89}
+.drawing .airway{stroke:#ed98c4;stroke-width:1;stroke-dasharray:1.15 2.04}
+.drawing .known{stroke:#b4e3dbb0}
+.drawing .thread{stroke:var(--ink);stroke-width:1.22;stroke-dasharray:2.4 1.7}
+.drawing .light,.drawing .lit,.drawing .other,.drawing .you{fill:#111e25;stroke:#e8c584;stroke-width:.62}
+.drawing .other{fill:#b5c5c9;stroke:none}
+.drawing .lit{fill:var(--ink);stroke:var(--ink)}
+.drawing .target{fill:#fff1b5;stroke:#fdcf69;stroke-width:2.15}
+.drawing .you{fill:none;stroke:var(--ink);stroke-width:.84}
+.drawing .thread,.drawing .you{pointer-events:none}
+.drawing .hit{fill:transparent;cursor:pointer}
+.drawing.pickable{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.drawing .hit.near{stroke:var(--ink);stroke-width:.6}
+.map-name{position:absolute;z-index:2;transform:translate(-50%,-50%);pointer-events:none;
+  width:max-content;max-width:148px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:.27em .67em;background:#0a1a28f5;color:#ffedcd;border-bottom:1px solid #e5c28a99;
+  font:500 clamp(13px,.95vw,16px)/1.55 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.09em}
+.regions,.catalog,.page-actions,.option,.file-tools{display:flex;align-items:center;gap:clamp(15px,2.1vw,48px)}
+.regions{justify-content:space-between;gap:10px}
+#panel .regions button{font-size:1.16em}
+.regions span{font-size:.71em;margin-left:6px;color:inherit}
+.catalog{margin:clamp(13px,2.45dvh,36px) 0 .64em;flex-wrap:wrap;gap:6px clamp(13px,1.6vw,36px)}
+#panel .catalog button{font-size:.95em}
+.catalog span{margin-left:auto}
+.notes{flex:1 1 0;min-height:3em;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-auto-rows:minmax(min-content,clamp(44px,6.25dvh,90px));align-content:start;border-block:1px solid #f6ead528}
+#panel .notes button{width:100%;display:grid;grid-template-columns:1.8em minmax(108px,22%) minmax(0,1fr);
+  color:#a4adaf;align-items:center;line-height:1.5;padding:.48em .56em;min-height:clamp(40px,4.65dvh,72px);text-align:left;
+  border-bottom:1px solid #ecd8b513;letter-spacing:.04em}
+#panel .notes button:last-child{border-bottom:none}
+#panel .notes button:hover,#panel .notes .chosen{background:linear-gradient(90deg,#b0ebe311,transparent);color:var(--ink)}
+#panel .notes .chosen{box-shadow:inset 2px 0 var(--ink)}
+#panel .notes button:focus-visible{outline-offset:-2px}
+#panel .notes .noted strong{color:#f2e2c4}
+.notes .mark{color:#b69a6b}.notes .noted .mark{color:var(--ink)}
+.notes strong{color:inherit;letter-spacing:.08em;font-weight:500;font-size:1.14em}
+.notes .paper{padding-left:10px;overflow:hidden;text-overflow:ellipsis;font-size:.94em}
+.notes .noted .paper{color:#cabfae}
+.page-actions,.file-tools{flex-wrap:wrap;row-gap:6px}
+.page-actions{margin:clamp(10px,1.9dvh,32px) 0 0;justify-content:flex-end}
+.page-actions .distance{color:var(--ink);margin-right:auto}
+#panel .page-actions button{color:#eddec3}
+#panel .page-actions button:hover{color:var(--ink)}
+.finished{color:#cfcbc0;line-height:2}
+.option{flex:1 0 auto;font-size:1.06em;padding:.69em 3px;line-height:1.8;border-bottom:1px solid #f2e9c31a}
+.option>span{margin-right:auto}
+#panel .option button{font-size:1em;min-width:2.4em}
+#panel .option button.selected:before{content:"· ";font-weight:700}
+.option input{accent-color:var(--ink);width:min(23vw,16em);cursor:pointer}
+.option output{width:3.4em;text-align:right}
+.storage{margin-top:1.6em}
+.storage p{margin:.6em 0 0;letter-spacing:.05em}
+#panel .file-tools button{color:var(--ink)}
+.manual{display:grid;grid-template-columns:minmax(113px,22%) 1fr;row-gap:.95em;padding-top:.32em;line-height:1.8}
+.manual kbd{font-size:.93em;line-height:1.9}
+@media(max-height:740px){
+ .option{padding-block:.45em}.manual{row-gap:.65em}
+ .folder h1{font-size:2em}.read{padding-top:.55em}
+}
+@media(max-width:950px){
+ .regions span{display:none}.spread{column-gap:3vw;grid-template-columns:30% minmax(0,1fr)}
+ #panel .regions button{font-size:1.04em}.page-actions,.catalog{gap:6px 16px}
+ .notes .paper{padding-left:5px}.folder h1{font-size:1.84em}
+ .stamps{gap:7px}.stamps span{margin-left:0;letter-spacing:.02em}
+}
+@media(max-width:740px),(max-height:540px){
+ .folio{--type:13px;--bar:7px}
+ .folio-top{gap:clamp(11px,2.7vw,18px)}.folio-top .mast{font-size:1.6em;letter-spacing:.11em}
+ .folio-tools{gap:clamp(12px,2.5vw,18px)}.escapeHint{display:none}
+ .page-actions,.catalog,.file-tools{gap:4px 11px}
+ .catalog{margin:8px 0 6px}
+ .catalog span{letter-spacing:0}
+ .manual{grid-template-columns:minmax(91px,25%) 1fr;row-gap:8px}
+ #panel .notes button{grid-template-columns:20px 96px minmax(0,1fr);padding:6px 5px}
+ .page-actions{margin-top:8px}
+}
+@media(max-width:740px) and (min-height:541px),(max-width:559px){
+ .spread{grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding-top:clamp(10px,1.8dvh,20px)}
+ .folder{display:grid;grid-template-columns:minmax(0,1fr) clamp(94px,32vw,184px);grid-template-rows:auto auto auto auto auto;
+   margin-bottom:clamp(8px,1.65dvh,16px);align-items:center}
+ .folder h1{margin:.12em 0 .21em}
+ .folder .stamps{margin:5px 0 0}.folder .chart{grid-area:1/2/5/3;margin:0;height:100%;min-height:clamp(82px,12dvh,136px)}
+ .folder .read{grid-column:1/-1;max-height:4.4em;margin-top:8px;padding-top:6px}
+ .folder h2{display:none}.folder .read p{font-size:1.03em;line-height:1.69}
+ .option{padding-block:8px}
+ .notes{grid-auto-rows:minmax(min-content,clamp(42px,5.8dvh,68px))}
+}
+@media(min-width:560px) and (max-aspect-ratio:9/10){
+ .folio{--type:clamp(14px,1.97vw,21px)}
+ .spread{grid-template:auto minmax(0,1fr)/minmax(0,1fr);padding-top:1.8dvh;gap:1.9dvh}
+ .folder{display:grid;grid-template:repeat(4,auto) 1fr/minmax(0,1fr) 38%;min-height:clamp(184px,25dvh,400px);
+   margin:0;align-items:start}
+ .folder h1{font-size:2em}.folder .chart{grid-area:1/2/6/3;margin:0;height:100%}
+ .folder .read{grid-column:1;align-self:end;max-height:none;padding-top:7px;margin-top:9px}
+ .folder h2{display:block;font-size:1.2em}
+ #panel[data-kind=journal] .folder{height:clamp(212px,27dvh,420px);grid-template-rows:repeat(4,auto) minmax(0,1fr)}
+ #panel[data-kind=journal] .folder .read{max-height:100%}
+}
+@media(max-height:540px) and (min-width:560px){
+ .folio{--bar:4px;--rim:5px}.spread{padding-top:7px;grid-template-columns:28% minmax(0,1fr)}
+ .folder .chapterNo{display:none}.folder h1{font-size:1.55em;margin:0 0 .12em}
+ .folder .legend{font-size:clamp(10px,1.71vw,12px);letter-spacing:0;word-spacing:-.09em}.stamps span{display:none}
+ .stamps{margin-top:2px}.chart{margin-block:2px}
+ #panel[data-kind=journal] .folder .chart{margin-block:2px}
+ #panel[data-kind=journal] .folder .read{flex-basis:4.68em;padding-top:3px}
+ #panel[data-kind=journal] .folder h2{font-size:1.08em}
+ #panel[data-kind=journal] .folder .read p{font-size:12px;line-height:1.51}
+ .read{padding-top:4px}.folder h2{font-size:1.18em;margin-bottom:2px}.folder .read p{font-size:12px;line-height:1.55}
+ .catalog{margin:2px 0 4px}.page-actions{margin-top:4px}
+ #panel .notes button{min-height:34px;padding-block:4px}.notes{grid-auto-rows:minmax(min-content,37px)}
+ .option{padding-block:4px}
+}
+@media(max-width:565px){
+ .folio-top .mast,.stamps span{display:none}
+ .folio-top{gap:clamp(9px,3.4vw,17px)}.folio-tools{gap:clamp(9px,3vw,14px)}
+ .catalog,.page-actions,.option{column-gap:clamp(7px,2.55vw,13px)}
+}
+@media(max-width:374px){
+ .folio{--edge:9px}
+ #panel .folio-top button,#panel .catalog button{font-size:12px;letter-spacing:.025em}
+ .catalog span{font-size:10px}.folder h1{font-size:1.62em}
+ #panel .notes button{grid-template-columns:18px 87px minmax(0,1fr)}
+}
+@media(max-height:630px) and (max-width:559px){
+ .folio{--rim:5px;--bar:4px}.spread{padding-top:6px}
+ .folder .chapterNo{display:none}.folder h1{margin:0}
+ .folder .chart{min-height:64px}
+ .folder .read{max-height:3.9em;padding-top:3px;margin-top:5px}
+ .catalog{margin:1px 0 3px}.page-actions{margin-top:4px}
+}
+@media(max-height:439px) and (max-width:559px){
+ /* Treat the foldout as two rows. Reserving 239px for the list let the
+    tabs slide on top of the compass and the location description. */
+ .spread{overflow:auto;grid-template-rows:max-content minmax(0,1fr)}
+ #panel[data-kind=journal]:not([data-page=album]) .folder{
+   grid-template:24px 18px 32px 23px / minmax(0,1fr) 31%;margin-bottom:3px}
+ .folder h1{font-size:1.32em;letter-spacing:.09em}
+ .folder .legend{font-size:10px;letter-spacing:.04em;column-gap:1.35em}
+ .folder .stamps{margin:0;gap:5px}
+ .folder .stamps span{display:none}
+ #panel .stamps button{width:26px;height:26px}
+ .folder .chart{grid-area:1/2/4/3}
+ .folder .read{margin-top:1px;padding:1px 0;height:22px}
+ .folder .read p{font-size:12px;line-height:1.5}
+ #panel .notes button{min-height:34px;padding-block:4px}
+ .notes{min-height:36px;grid-auto-rows:minmax(min-content,34px)}
+ #panel .catalog button,#panel .page-actions button{font-size:12px}
+ .catalog,.page-actions{row-gap:1px;margin-block:1px}
+}

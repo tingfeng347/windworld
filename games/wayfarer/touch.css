@@ -1,0 +1,67 @@
+#stick,#palm{display:none}
+nav,#place{white-space:nowrap}
+@media(max-width:1180px){
+  #orientation{display:none}#here{font-size:13px}nav{gap:13px;font-size:13px}
+}
+@media(max-width:735px){
+  header{padding-top:17px}
+  #worldNum,nav kbd,#sound{display:none}
+  #title{font-size:18px;letter-spacing:.12em}
+  nav{gap:13px;font-size:13px}
+  #message{font-size:18px;top:16%}
+  #route{top:46px}
+  #count{font-size:10px}
+  #help{max-width:100%;line-height:1.9}
+  #detail{left:4vw;bottom:15%;min-width:0;max-width:92vw;padding:10px 13px;background:#020711cf}
+  #detail div{font-size:13px;gap:13px;white-space:nowrap}
+  #detail strong{font-size:18px}
+}
+@media(max-width:486px){
+  nav{gap:11px;font-size:12px}
+  #here,#count{display:none}
+  #title{letter-spacing:.06em;font-size:17px}
+  #place{gap:4px}
+  #style kbd{display:none}
+  header{letter-spacing:0;padding-inline:4vw}
+  footer{padding-bottom:16px}
+  #message{top:14%}#message small{font-size:14px}
+  #prompt{bottom:max(15dvh,100% - 36px);letter-spacing:.07em;font-size:14px}
+  #other{display:flex;left:0;right:0;top:60px;justify-content:center;gap:4vw}
+  #other button{font-size:11px}
+  .marker{font-size:11px;letter-spacing:.04em}
+  #detail{bottom:10%}
+}
+.touch nav kbd,.touch #sound,.touch #orientation,.touch #position,.touch #status,.touch #help.quiet{display:none}
+.touch nav button{min-height:34px}
+.touch #place{min-height:34px}
+.touch #stick,.touch #palm{position:fixed;bottom:max(42px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;touch-action:none}
+.touch #stick{width:clamp(91px,17vmin,128px);aspect-ratio:1;left:5vw;pointer-events:auto;border-radius:50%;
+border:1px solid #fff6d598;box-shadow:0 1px 7px #00132475;background:#08141c51}
+.touch #stick i{width:36%;height:36%;border-radius:50%;border:1px solid #ffedb894;background:#fff3d786;pointer-events:none}
+.touch #palm{right:4vw;gap:9px;display:grid;grid-template-columns:auto auto;grid-auto-flow:row}
+.touch #palm button{padding:8px 9px;min-height:42px;min-width:62px;font:13px "PingFang SC",sans-serif;
+  text-shadow:0 1px 5px #000}
+.touch #palm button:first-child{grid-column:1/-1;border-color:#ffffffe0}
+.touch #touchWatch,.touch #palm button:last-child{grid-column:1/-1}
+.touch #ui.off #stick{pointer-events:none}
+.touch footer{padding:30px 0 11px;justify-content:center}
+.touch #help{opacity:.86;font-size:11px}
+.touch #other{pointer-events:auto}.touch #other button{min-height:30px}
+.touch #panel button,.touch #detail button{min-height:31px}
+.touch #detail{bottom:10%}
+@media(max-width:675px){
+  .touch #prompt{bottom:202px;font-size:14px}
+  .touch #palm{gap:7px}
+  .touch #palm button{font-size:12px;padding:6px;min-height:40px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  header{padding-top:6px}nav{font-size:12px}#worldNum,#position,#here,#orientation{display:none}
+  #route{top:40px;padding:4px 21px}#route strong{font-size:13px}
+  #message{top:19%;font-size:16px}#message small{margin:4px auto;font-size:13px}
+  #detail p{display:none}#detail{bottom:8%;padding:9px 13px}
+  #detail div{margin-top:5px}
+  .touch #stick,.touch #palm{bottom:23px}
+  .touch #prompt{bottom:12dvh;font-size:13px}
+  .touch footer{display:none}
+  .touch #other{gap:4px}
+}

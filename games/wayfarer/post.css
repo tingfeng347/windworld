@@ -1,0 +1,46 @@
+#ui.chatting{display:none}
+#askHost{position:absolute;left:0;top:0;padding:7px 15px 10px;color:#ffe2ab;letter-spacing:.12em;white-space:nowrap;
+  background:radial-gradient(ellipse 50% 64%,#130c06c7 18%,#0a08149c 62%,transparent);text-shadow:0 1px 2px #000,0 0 8px #000;
+  font:16px/1.65 'Songti SC',serif;pointer-events:auto}
+#askHost::after{content:'';display:block;width:6px;height:6px;transform:rotate(45deg);
+  background:currentColor;border:1px solid #412b18;margin:1px auto 0;box-shadow:0 0 7px #ffe9b5}
+#askHost kbd{font:12px/1.7 'PingFang SC',sans-serif;color:white;margin-right:.7em;letter-spacing:.09em}
+#askHost:hover{color:white}
+#chat{position:fixed;inset:0;outline:none;pointer-events:none;font-family:'Songti SC','Noto Serif SC',serif;
+  background:linear-gradient(#17131c91,transparent 14%,transparent 55%,#130d14ac 76%,#0f0b10e8 100%);color:#faf3df}
+#chat button{pointer-events:auto;min-height:38px;line-height:1.6;white-space:nowrap;font:15px 'PingFang SC',sans-serif;
+  color:inherit;letter-spacing:.106em;text-shadow:0 1px 4px #110909}
+#chat button:hover,#chat button:focus-visible{color:var(--talk-ink)}
+#chat kbd{font:12px 'PingFang SC',sans-serif;opacity:.73;margin-left:.4em}
+#chat .chat-tools{position:absolute;right:4.15vw;top:max(13px,env(safe-area-inset-top));display:flex;gap:2vw}
+.chat-lines{position:absolute;width:min(94vw,740px);bottom:max(6.27vh,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  text-shadow:0 1px 6px #1a0f0a;letter-spacing:.076em}
+.chat-name{display:flex;align-items:center;gap:1em;font-size:21px;color:#f6dda2;letter-spacing:.174em}
+.chat-name i{height:1px;flex:1;background:linear-gradient(90deg,#f9df9fa4,#eac68423)}
+#chatCount{font:13px/1.61 'PingFang SC',sans-serif;color:#f1dcb8;letter-spacing:.11em}
+#chatText{margin:.64em auto .52em;font-size:clamp(16px,1.42vw,21px);line-height:1.78;text-wrap:pretty}
+.chat-options{display:flex;align-items:center;gap:clamp(16px,2.63vw,42px);flex-wrap:wrap;min-height:39px}
+#chatPrimary{color:var(--talk-ink)!important}
+#chatPrimary::before{content:'❯';padding-right:.57em;font:14px/1.75 Menlo,monospace}
+#chatPrimary:hover span{border-bottom:1px solid currentColor}
+#chatTask{margin-left:auto}
+#letter #sendOn{color:#f7d28f}
+#panel button.run-post{color:var(--ink);border-bottom:1px solid currentColor;line-height:1.78;margin-top:8px;pointer-events:auto}
+@media(max-width:640px),(max-height:531px){
+  #askHost{font-size:14px;padding:6px 12px}
+  #chat{background:linear-gradient(#120f17a7,transparent 25%,transparent 41%,#110d16b9 65%,#121019eb)}
+  #chat kbd,#askHost kbd{display:none}
+  #chat button{font-size:13px;letter-spacing:.04em}
+  .chat-name{font-size:17px;gap:.5em}#chatCount{font-size:12px}
+  .chat-lines{width:90vw;bottom:max(13px,env(safe-area-inset-bottom))}
+  #chatText{font-size:15px;line-height:1.62;margin:.32em auto}
+  #chat .chat-tools{gap:5vw;top:max(4px,env(safe-area-inset-top))}
+  .chat-options{gap:0 14px}
+}
+@media(max-height:490px) and (min-width:600px){
+  #chat{background:linear-gradient(#10090f7d,transparent 18%,transparent 46%,#140e17c9 77%,#110c13f5)}
+  .chat-lines{bottom:max(2px,env(safe-area-inset-bottom))}
+  #chatText{font-size:14px;line-height:1.53;margin:5px auto 0}
+  .chat-name{font-size:16px}
+}
+@media(pointer:coarse){#chat kbd,#askHost kbd{display:none}#chat button{min-height:43px}}

@@ -1,0 +1,50 @@
+#openFair{display:block;margin:8px 0 0;color:#ffc58a;font:13px/1.5 "PingFang SC",sans-serif;white-space:nowrap}
+#openFair:hover{color:white}
+#ui.planning #openFair,.touch #openFair kbd{display:none}
+#skyFair{position:fixed;inset:0;pointer-events:none;color:#fff2d6;text-shadow:0 1px 6px #050409,0 1px 12px #0c0f17;letter-spacing:.09em;font:14px/1.65 "PingFang SC",sans-serif}
+#skyFair button{pointer-events:auto;min-height:36px;text-shadow:inherit}
+#skyFair.quiet{display:none}
+.fairHead,.fairFoot{position:absolute;left:0;right:0;padding:17px 3.5vw;display:flex;align-items:center;gap:26px;white-space:nowrap}
+.fairHead{top:0;background:linear-gradient(#020510dc,transparent);padding-bottom:56px}
+.fairHead strong{font:500 clamp(19px,2.03vw,29px) "Songti SC",serif;letter-spacing:.22em}
+#fairMeasure{margin-right:auto;font:12px Menlo,monospace;color:#ffe1a2}
+.fairFoot{bottom:0;display:grid;justify-content:center;text-align:center;gap:11px;background:linear-gradient(transparent,#04050ae8);padding-top:56px}
+#fairHint{font-size:14px;letter-spacing:.12em;color:#fff2de}
+#airTools,#paperTools,#dyes{display:flex;align-items:center;justify-content:center;gap:21px}
+#dyes{gap:1px}
+#dyes button{position:relative;width:34px;min-height:36px;touch-action:manipulation}
+#dyes button:before{content:"";display:block;position:absolute;width:15px;height:15px;inset:0;margin:auto;border-radius:50%;background:var(--silk);border:1px solid #fff9de56;box-shadow:0 0 13px var(--silk)}
+#dyes button[aria-pressed=true]:after{content:"";position:absolute;inset:0;margin:auto;width:24px;height:24px;border:1px solid #fff3ce;border-radius:50%}
+#skyFair button:disabled{opacity:.44;cursor:default}
+#skyFair button:hover:enabled{color:#ffe4a1}
+#skyFair .fairPrimary{color:#ffdf92;border-block:1px solid #efba637a;padding:1px 18px;background:linear-gradient(90deg,transparent,#59391269,transparent);letter-spacing:.18em}
+#skyFair kbd{color:#dcb57b}
+canvas.writing{cursor:crosshair}
+@media(max-width:985px),(max-height:569px){
+  #openFair,#skyFair{font-size:12px}#openFair kbd,.touch #skyFair kbd{display:none}
+  #airTools,#paperTools,.fairHead{gap:16px}
+  .fairFoot{gap:5px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+  #fairHint{font-size:12px}
+}
+@media(max-width:600px){
+  #skyFair kbd,#fairMeasure{display:none}
+  .fairHead{gap:13px;padding-top:max(9px,env(safe-area-inset-top));letter-spacing:.03em}
+  .fairHead strong{margin-right:auto;letter-spacing:.09em}
+  #paperTools{display:grid;grid-template-columns:repeat(4,auto);gap:0 18px}
+  #dyes{grid-column:1/-1;gap:9px}
+  .fairFoot{white-space:normal}
+  #fairHint{font-size:12px;letter-spacing:.033em}
+  #skyFair .fairPrimary{padding-inline:12px}
+}
+@media(max-width:486px){
+  #ui:not(.planning) #trailLegend{display:none}
+  #openFair{margin:0;min-height:35px}
+  #ui:not(.planning) #trailTools{gap:clamp(7px,3.4vw,17px)}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #openFair{margin-top:3px}
+  .fairHead{padding-top:1px}.fairFoot{gap:2px;padding-bottom:max(3px,env(safe-area-inset-bottom))}
+  #skyFair button{min-height:29px}
+  #paperTools{display:flex;gap:13px}#dyes{gap:1px}
+  #skyFair kbd{display:none}#dyes button{width:30px}
+}
