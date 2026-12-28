@@ -99,6 +99,8 @@ The first command creates a full-length preview and a standalone web page. Only 
 - `--compat` rebuilds the 1080p copy from the existing master.
 - `--encoder libx265` selects software HEVC encoding.
 
+For optional frame-by-frame comparisons after a retake and visual review of panorama seams, see the [film review procedure (Chinese)](film-review.md).
+
 ## Export a 360° video
 
 `movie`, `still` and `web` skip panorama export by default. For a 360° film, try “Use `$windworld-360` to export The Last Jump as a 360° video with an offline viewer.” The [panorama skill](../.agents/skills/windworld-360/SKILL.md) applies only to explicit requests for spherical output or verification. You can also run the commands below independently.
