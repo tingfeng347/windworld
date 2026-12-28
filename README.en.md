@@ -5,7 +5,7 @@
 <p align="center"><a href="README.md">中文</a> · English</p>
 
 <p align="center"><strong>WindWorld · A 3D creation framework for AI agents</strong><br>
-  Describe a scene, its characters and their motion. Export it as an interactive 3D page, a 4K video or a 360° panorama.
+  Build 3D worlds in code for interactive web pages, games, 4K films and 360° panoramas.
 </p>
 
 <p align="center">
@@ -37,6 +37,14 @@
 </table>
 
 <p align="center">
+  <a href="https://tingfeng347.github.io/windworld/wayfarer/"><strong>Wayfarer · 行灯记 · A 3D exploration game</strong></a><br>
+  <a href="https://tingfeng347.github.io/windworld/wayfarer/"><img src="games/wayfarer/preview/snow-light.webp" width="49%" alt="A traveler on a snowy bridge under the northern lights"></a>
+  <a href="https://tingfeng347.github.io/windworld/wayfarer/"><img src="games/wayfarer/preview/snow-ink.webp" width="49%" alt="The same bridge, traveler and lanterns rendered in ASCII"></a><br>
+  Cross a snowy ridge, explore a forest and a desert city, then sail to the floating islands. Solve puzzles and light 40 lanterns across four regions. Press <kbd>T</kbd> to see the same bridge drawn in moving ASCII characters.<br>
+  <a href="https://tingfeng347.github.io/windworld/wayfarer/"><strong>Play in browser</strong></a> · <a href="https://github.com/tingfeng347/windworld/releases/download/assets-v1/wayfarer-v1-b8d1a92f6eb9.html">Download for offline play · 22.38 MB</a>
+</p>
+
+<p align="center">
   <strong>3D character showcase · The clerk</strong><br>
   <a href="assets/clerk-turnaround.jpg"><img src="assets/clerk-turnaround.jpg" width="100%" alt="Four full-length views of a female clerk in a pale blue-gray tunic with an asymmetric front, dark indigo trousers and black cloth shoes"></a><br>
   Blender renders of the same 3D model in color, shown from the front, at 45°, in profile and from the back.
@@ -53,6 +61,8 @@ python3 render.py web last-jump
 ```
 
 Open `out/last-jump/web/index.html` to explore the scene. Video export also requires FFmpeg and ffprobe.
+
+[**Play Wayfarer**](https://tingfeng347.github.io/windworld/wayfarer/) in a browser with hardware acceleration. Select **开始旅程** to start, move with WASD, drag to look around and press E near a lantern. The game uses WebGPU or WebGL 2 and has a Chinese interface.
 
 [Chaochi](docs/chaochi.md) replays observations from seven Hong Kong tide stations. Run `python3 render.py twin chaochi` to cache the map and build `out/chaochi/index.html`. Use `--offline` for subsequent builds. [Unity source and setup](twins/chaochi/unity/README.md) · [GLB and Blender](twins/chaochi/exchange/README.md)
 
