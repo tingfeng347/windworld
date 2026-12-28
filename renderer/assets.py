@@ -107,5 +107,5 @@ def manage(args):
             else:
                 status = '已校验' if valid else '校验失败，保留文件'
                 print(f'{name} {path.stat().st_size} bytes {status} {path}')
-        elif args.all or (args.demos and name.endswith(('.html', '.webm'))):
+        elif args.all or (args.demos and name.endswith(('.html', '.webm', '-worker.js'))):
             print(fetch(name))

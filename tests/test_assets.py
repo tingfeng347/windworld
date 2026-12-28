@@ -77,10 +77,12 @@ class ResourceTests(unittest.TestCase):
 
     def test_demos_do_not_fetch_audio_or_builder_inputs(self):
         self.files['chaochi-hongkong.xz'] = self.files['test.html']
+        self.files['test-worker.js'] = self.files['test.html']
+        self.files['build.js'] = self.files['test.html']
         self.files['custom.flac'] = dict(self.files['test.html'], wav_sha256='0'*64)
         with patch.object(assets, 'fetch') as get:
             render.main(['assets', '--demos'])
-            get.assert_called_once_with('test.html')
+            self.assertEqual([c.args[0] for c in get.call_args_list], ['test.html', 'test-worker.js'])
 
     def test_only_video_and_verification_resolve_audio(self):
         name = render.films()[0]

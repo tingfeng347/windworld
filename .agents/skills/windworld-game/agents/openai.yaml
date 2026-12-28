@@ -1,0 +1,4 @@
+interface:
+  display_name: "WindWorld 游戏开发"
+  short_description: "为 WindWorld 设计玩法，制作高性能网页游戏或桌面游戏并实测"
+  default_prompt: "用 $windworld-game 帮我做一款 WindWorld 游戏。先确认交付平台，优先推荐高性能网页版，再围绕核心玩法做一个能完整试玩的版本。"

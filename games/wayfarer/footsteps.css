@@ -1,0 +1,27 @@
+#trailTools{position:absolute;top:17%;left:3vw;width:132px;font:12px/1.75 Menlo,"PingFang SC",sans-serif;letter-spacing:.02em}
+#north{color:var(--ink);display:flex;align-items:center;gap:7px}
+#north svg{width:58px;fill:none;display:block}
+#needle{transform-origin:0 0;transform-box:view-box}
+#north span{color:#ebdab4;font:15px "Songti SC",serif}
+#trailLegend{display:flex;gap:11px;margin:11px 0 9px;white-space:nowrap}
+#trailLegend span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#61ffe9;box-shadow:0 0 5px #51f4da88;vertical-align:2px;margin-right:6px}
+#trailLegend .free:before{background:#ffc464;box-shadow:0 0 5px #fcb84791}
+#trailButtons{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:13px}
+#newRoad:disabled{cursor:default;color:#b8b59d}
+#refit{color:#e2ddcf}
+#trailButtons button:hover,#north:hover{color:white}
+@media(max-width:929px),(max-height:569px){
+  #north svg{width:37px}#trailTools{font-size:10px;width:112px}
+  #trailButtons{font-size:12px}#trailLegend{margin:5px 0}
+}
+@media(max-width:486px){
+  #trailTools{display:flex;align-items:center;gap:17px;width:100%;top:95px;left:0;justify-content:center}
+  #north span{display:none}#trailLegend{font-size:11px}
+}
+@media(min-width:487px) and (max-height:500px){
+  #trailTools{top:13%}#trailLegend{display:none}
+  #north svg{width:31px}
+}
+@media(max-height:560px) and (max-width:486px){
+  #trailTools{top:85px}#north svg{width:31px}
+}

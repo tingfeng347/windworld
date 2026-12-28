@@ -1,0 +1,40 @@
+/* The first view is the same snowfield and framing as frontLens. It remains
+   behind the title throughout WebGPU / WebGL compilation and the first draw. */
+#snowCurtain{position:fixed;inset:0;z-index:16;overflow:hidden;pointer-events:none;
+  background:linear-gradient(175deg,#06111f,#344967 52%,#7891ae);opacity:0;transition:opacity .62s ease-in}
+.dawn #snowCurtain{opacity:1}
+#snowCurtain img,#snowCurtain picture{width:100%;height:100%;display:block;object-fit:cover}
+/* The small exposure, wordmark and animated snow can paint while the
+   full-size views are still in transit. No code or timer gates play. */
+#snowCurtain picture{position:absolute;inset:0}
+#snowCurtain .dawnView{filter:blur(clamp(2.4px,.34vw,6px));transform:scale(1.024)}
+#snowCurtain .snowRidge img{animation:focusRidge .54s ease-out}
+@keyframes focusRidge{from{opacity:0}to{opacity:1}}
+#snowCurtain i{position:absolute;z-index:1;inset:-418px -124px -72px;pointer-events:none;opacity:.69;
+  background-image:radial-gradient(circle at 17px 23px,#fff 0,transparent 1.7px),
+    radial-gradient(circle at 59px 87px,#e7fbff 0,transparent 1.3px),
+    radial-gradient(circle at 111px 31px,#d7deff 0,transparent 1.2px);
+  background-size:163px 137px;animation:driftDown 6.13s linear infinite;transform:translate3d(0,0,0)}
+#snowCurtain i:nth-of-type(2){background-size:247px 201px;opacity:.61;animation-name:driftTwo;animation-duration:4.77s;animation-delay:-2.63s}
+#snowCurtain i:nth-of-type(3){background-size:396px 325px;opacity:.5;animation-name:driftThree;animation-duration:4.39s;animation-delay:-3.1s;filter:blur(.8px)}
+@keyframes driftDown{to{transform:translate3d(0,137px,0)}}
+@keyframes driftTwo{to{transform:translate3d(0,201px,0)}}
+@keyframes driftThree{to{transform:translate3d(0,325px,0)}}
+#frontDeck{position:relative;max-width:100%;width:100%}
+#frontActions,#frontUtility,#frontHint{transition:opacity .54s ease}
+.dawn :is(#frontActions,#frontUtility,#frontHint){opacity:0;pointer-events:none;visibility:hidden}
+#kindle{position:absolute;top:.25vh;left:0;display:flex;align-items:center;gap:15px;pointer-events:none;
+  opacity:0;transition:opacity .23s;color:#f6e8ce;letter-spacing:.32em;font:15px/1.4 "Songti SC","Noto Serif CJK SC",serif}
+.dawn #kindle{opacity:1}
+#kindle svg{height:clamp(34px,5.2vh,54px);width:auto;overflow:visible;transform-origin:50% 0;
+  color:#ffe2ad;filter:drop-shadow(0 0 8px #ffd392b3);animation:swingWick 2.46s ease-in-out infinite alternate}
+#kindle div{min-width:clamp(137px,12.35vw,192px)}
+#kindle i{position:relative;display:block;margin-top:11px;height:1px;background:linear-gradient(90deg,#ffefca80,#ffefca26,transparent)}
+#kindle i:after{content:"";position:absolute;top:-2px;left:0;width:5px;height:5px;transform:rotate(45deg);
+  box-shadow:0 0 9px 2px #ffda90cf;background:#ffebc1;animation:pathWick 2.62s ease-in-out infinite}
+@keyframes pathWick{0%{opacity:0}16%,72%{opacity:1}to{left:96%;opacity:0}}
+@keyframes swingWick{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){
+  #snowCurtain,#frontActions,#frontUtility,#frontHint,#kindle{transition:none}
+  #snowCurtain i:nth-of-type(n),#snowCurtain .snowRidge img,#kindle svg,#kindle i:after{animation:none}
+}

@@ -1,0 +1,89 @@
+#satchel{display:grid;place-items:center;width:26px;margin:0 -4px;color:#ffdfa7}
+#satchel svg{width:22px;height:22px}
+#panel[data-kind="satchel"]{
+  --wash:rgba(5,16,29,.86);
+  background:radial-gradient(ellipse at 54% 44%,#12273a73,#050e19eb),
+    linear-gradient(110deg,#070d1a94,#24344780);backdrop-filter:blur(13px);
+  place-items:center;padding:max(16px,var(--cut-t)) max(18px,var(--cut-r)) max(17px,var(--cut-b)) max(18px,var(--cut-l));
+}
+.pocket{width:min(680px,92vw);max-width:100%;display:grid;gap:12px}
+.pocketTitle{display:flex;align-items:center;justify-content:space-between;padding:0 3px 14px;border-bottom:1px solid #d7c7a547}
+.pocketTitle h2{font:400 clamp(23px,4.6vh,33px)/1.3 "Songti SC",serif;letter-spacing:.24em;margin:0;color:#ffe8b2}
+.pocketTitle small{font-size:13px;color:#dfded2;letter-spacing:.13em;margin-right:auto;padding-inline:18px}
+#panel .pocketTitle button{color:#e4e1d5;min-height:38px}
+.pocketItems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 8px}
+#panel .pocketItems button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(70px,13vh,126px);
+  gap:8px;font-size:clamp(13px,1.8vh,19px);color:#e7e5df;letter-spacing:.08em;
+  border:1px solid transparent;border-radius:3px;padding:7px 4px;
+}
+#panel .pocketItems svg{width:clamp(28px,4.7vh,43px);height:auto;color:#ffdb99}
+#panel .pocketItems button:is(:focus,:hover){
+  background:linear-gradient(140deg,#e5bd7419,#e5bd7407);border-color:#ffcc825e;outline:0;color:#ffe2a7
+}
+.pocketText{font-size:14px;text-align:center;line-height:1.7;letter-spacing:.08em;min-height:2em;padding-top:13px;
+  border-top:1px solid #d7c7a547;color:#ccdfeb;text-wrap:balance}
+#stickPointer{position:fixed;z-index:24;pointer-events:none;left:0;top:0;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 1px #041122,0 0 14px #fff5ce75;border-radius:50%;width:24px;height:24px;border:2px solid #ffe7ac}
+#stickPointer:after{content:"";display:block;margin:8px;width:4px;height:4px;border-radius:50%;background:#ffe7ac;box-shadow:0 0 0 1px #041122}
+#padCaption{position:fixed;z-index:20;bottom:max(12px,var(--cut-b));left:50%;transform:translateX(-50%);pointer-events:none;
+  white-space:nowrap;text-shadow:0 1px 6px #000;color:#ffebbc;font:13px/1.6 "PingFang SC",sans-serif;
+  padding:4px 17px;background:linear-gradient(90deg,transparent,#061222b8 9% 91%,transparent);max-width:98vw}
+.padOn #ui footer,.padOn #ui #stick,.padOn #ui #palm,.padOn #ui nav kbd{display:none!important}
+.padOn #panel :focus:not([tabindex="-1"]),.padOn #chat button:focus,.padOn #detail button:focus{
+ outline:2px solid #ffe2a5;outline-offset:2px;color:#ffe2a5}
+@media(max-width:700px){
+  #satchel{width:24px;margin:0 -2px}
+  #satchel svg{width:19px}
+  .pocket{gap:9px}.pocketItems{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .pocketTitle small{font-size:12px;padding-inline:7px;letter-spacing:.05em}
+  #panel .pocketItems button{min-height:clamp(55px,11.8vh,90px);font-size:13px}
+  .pocketText{font-size:12px}
+  #padCaption{font-size:11px;white-space:normal;width:max-content;text-align:center}
+}
+@media(max-height:515px){
+  .pocket{gap:4px;width:min(637px,89vw)}.pocketTitle{padding-bottom:2px}
+  .pocketItems{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 6px}
+  #panel .pocketItems button{min-height:0;padding:4px;gap:1px;font-size:12px}
+  #panel .pocketItems svg{width:25px}
+  .pocketText{padding-top:5px;font-size:12px}
+  #padCaption{font-size:11px;bottom:max(2px,var(--cut-b))}
+}
+@media(max-width:435px){
+  #ui header{padding-inline:max(2.6vw,var(--cut-l)) max(2.6vw,var(--cut-r))}
+  #ui nav{gap:clamp(6px,2.3vw,10px);font-size:12px;letter-spacing:.02em}
+  #ui #title{font-size:15px;letter-spacing:.045em}
+  #ui #place{gap:5px}
+}
+@media(max-width:368px){
+  #ui #count{font-size:9px;letter-spacing:0}
+  #ui nav{gap:5px;font-size:11px}
+  #ui #title{font-size:13px;letter-spacing:0}
+}
+.padOn #skyFair .fairFoot{padding-bottom:max(47px,calc(32px + var(--cut-b)))}
+.padOn #fairHint,.padOn #paperHUD .paperBottom>span,.padOn #deskControls>small{display:none}
+.padOn #skyFair :is(#paperTools,#airTools) kbd{display:none}
+.padOn #paperHUD .paperBottom,.padOn #deskControls,.padOn #letter{padding-bottom:max(50px,calc(37px + var(--cut-b)))}
+.padOn #studioBottom>small{display:none}
+.padOn #studioBottom,.padOn #assign:not([hidden]){bottom:max(40px,calc(34px + var(--cut-b)))}
+.padOn #ui:has(#courseBar:not([hidden])) ~ #padCaption{display:none}
+.padOn #ui #prompt{max-width:90vw;left:5%}
+@media(max-height:540px){
+  .padOn #skyFair .fairFoot{padding-bottom:30px}
+  .padOn #skyFair #paperTools{padding:0}
+}
+@media(pointer:coarse),(hover:none){
+  .touch #ui header{padding-left:max(calc(var(--cut-l) + 8px),3vw);padding-right:max(calc(var(--cut-r) + 8px),3vw);
+    padding-top:max(calc(var(--cut-t) + 2px),min(3.2vh,16px))}
+  .touch #ui #stick{left:max(5vw,calc(var(--cut-l) + 11px))}
+  .touch #ui #palm{right:max(4vw,calc(var(--cut-r) + 9px))}
+  .touch #ui :is(#palm,#stick){bottom:max(34px,calc(var(--cut-b) + 12px))}
+  .touch #ui footer{padding-bottom:max(4px,var(--cut-b))}
+  .touch #ui #route{top:max(52px,calc(var(--cut-t) + 39px))}
+  .touch #ui #message:not(.sky){top:max(15%,calc(var(--cut-t) + 75px))}
+  .touch :is(.fairHead,.paperTop,.dialTop,#studioTop,#deskBar,.chat-tools){
+    padding-top:max(8px,calc(var(--cut-t) + 5px));padding-left:max(4vw,calc(var(--cut-l) + 8px));
+    padding-right:max(4vw,calc(var(--cut-r) + 8px))}
+}
+#panel .pocketItems button:disabled{opacity:.4}
+#panel .pocketItems button:hover:not(:focus):not(:disabled){color:#fff3de}

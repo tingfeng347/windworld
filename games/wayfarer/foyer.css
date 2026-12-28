@@ -1,0 +1,161 @@
+:root{
+  --cut-l:env(safe-area-inset-left,0px);--cut-r:env(safe-area-inset-right,0px);
+  --cut-t:env(safe-area-inset-top,0px);--cut-b:env(safe-area-inset-bottom,0px)
+}
+body{overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{touch-action:manipulation}
+#foyer{
+  position:fixed;inset:0;z-index:17;isolation:isolate;display:flex;align-items:center;
+  padding:calc(5vh + var(--cut-t)) 0 calc(4vh + var(--cut-b)) calc(9.2vw + var(--cut-l));
+  background:linear-gradient(101deg,rgba(3,15,31,.89),rgba(3,16,36,.59) 24%,rgba(5,19,38,0) 58%),
+    linear-gradient(0deg,#07132290,transparent 26%,transparent 83%,#00071250);
+  color:#fff3d9;text-shadow:0 2px 7px #0008;touch-action:manipulation;
+  /* Where the controls cross the aurora, mute its green without shifting
+     the hue of the snow or the lettering. */
+  --sky-filter:saturate(.16) brightness(.83);
+  --sky-edge:inset 0 0 32px 10px #05275d70;
+}
+#frontColumn{position:relative;display:flex;flex-direction:column;max-width:min(87vw,540px);align-items:flex-start}
+#frontColumn h1{width:min(31vw,56vh,500px);min-width:210px;margin:0 0 clamp(26px,7.5vh,90px) -.55vw;line-height:0}
+#wordmark{width:100%;height:auto;filter:drop-shadow(0 3px 13px #03152b5e)}
+#frontActions{display:grid;gap:clamp(8px,1.46vh,16px);width:100%;min-width:min(275px,65vw)}
+#foyer[data-page="home"] #frontDeck{--row:clamp(46px,5.76vh,60px);width:clamp(226px,16.5vw,276px)}
+/* Keep the title in place as the lamp gives way to a new or saved journey.
+   The same four tracks exist before the JS and world data have arrived. */
+#foyer[data-page="home"] #frontActions{min-width:0;grid-template-rows:repeat(4,var(--row))}
+#frontActions button,#frontUtility button,.touch #palm button,#error .fallback button{
+  border:1px solid #ffffff59;background-color:transparent;border-radius:999px;color:#fff;
+  --glass:blur(3.5px) var(--light,saturate(.82) brightness(.97));
+  box-shadow:var(--edge,none);
+  -webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);
+  outline-offset:3px;text-shadow:0 1px 6px #041023c4;
+  transition:color .25s,border-color .25s,box-shadow .25s
+}
+/* Keep white strokes legible over ASCII even if the browser skips the blur. */
+#frontActions button,#frontUtility button{text-shadow:0 1px 2px #020a1c,0 0 7px #021027ef,0 0 12px #03112999}
+#frontActions button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:1.15em;
+  --edge:inset 0 0 22px 13px #04182e60;
+  letter-spacing:.12em;font-size:clamp(16px,2.05vh,22px);min-height:44px;width:100%;padding:.55em 1.24em}
+#foyer[data-page="home"] #frontActions button{padding:0 1.4em;min-height:0;letter-spacing:.15em;gap:0;text-align:center}
+#foyer[data-page="home"] #frontActions .detail{display:grid;justify-items:center;gap:.1em}
+#foyer[data-page="home"] #startGame strong{line-height:1.16}
+#foyer[data-page="home"] #startGame .trailInfo{line-height:1.24;margin:0;white-space:nowrap}
+#frontActions button svg{position:absolute;left:1.15em;width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;
+  stroke-linecap:round;stroke-linejoin:round;stroke-width:1.58;filter:drop-shadow(0 1px 2px #020a1ceb) drop-shadow(0 0 5px #031129ba)}
+#frontActions #startGame svg{fill:currentColor;stroke-width:1.1}
+#frontActions button i,#frontActions small,#frontStatus,#frontUtility,#frontHint{
+  font:13px/1.56 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.1em;color:#edf3fa}
+#frontActions button i{font-size:.78em;color:#fff1d1}
+#frontActions button small{letter-spacing:.025em;display:block;color:#e9efff;opacity:.92;font-size:12px}
+#frontActions button.lead:focus-visible{outline:1px solid currentColor;outline-offset:-1px}
+#foyer button:is(:hover,:focus-visible),#frontActions button.lead,.touch #palm button:active{
+  color:#fff;border-color:#ffffffe6;box-shadow:inset 0 0 14px #ffffff1c,0 1px 13px #08183330,var(--edge,inset 0 0 transparent)}
+#frontActions button.lead:after{content:"";position:absolute;right:1.14em;width:.33em;height:.33em;
+  border:solid currentColor;border-width:1.4px 1.4px 0 0;transform:rotate(45deg)}
+#frontActions button:has(>i).lead:after{display:none}
+#frontActions h2{font-size:clamp(19px,3.1vh,33px);font-weight:400;letter-spacing:.18em;margin:0 0 .5em;color:#fff4dd}
+#frontStatus{position:absolute;top:calc(100% + 2.1vh);line-height:1.7;max-width:calc(84vw - var(--cut-l));color:#ffe4b0;text-wrap:pretty}
+#frontUtility,#frontHint{position:absolute;right:calc(3.4vw + var(--cut-r));display:flex;gap:1.5em;font-size:14px}
+#frontUtility{gap:9px;top:calc(3.3vh + var(--cut-t));max-width:calc(92vw - var(--cut-l) - var(--cut-r))}
+#frontUtility button,#error .fallback button{display:inline-flex;align-items:center;gap:9px;justify-content:center;
+  min-height:42px;padding:0 17px;letter-spacing:.055em;white-space:nowrap}
+#frontUtility button{min-width:0;--light:var(--sky-filter);--edge:var(--sky-edge)}
+#frontHint{bottom:calc(3.2vh + var(--cut-b));font:14px/1.4 Georgia,serif;letter-spacing:.15em;color:#eceddc}
+#foyer[data-page]:not([data-page="home"]) h1{display:none}
+#foyer[data-page]:not([data-page="home"]){background:linear-gradient(90deg,#041020fa 0%,#07182ee0 26%,#09182840 84%)}
+#foyer[data-page]:not([data-page="home"]) #frontActions button{font-size:clamp(15px,2.1vh,22px);letter-spacing:.09em}
+#frontActions .minor{font-size:.85em!important;color:#d0dfeb;margin-top:.45em}
+#frontActions .back{margin-top:.24em;justify-content:center}
+#frontActions .gone{opacity:.62}
+#frontActions .gold{font-weight:600}
+#frontActions button:disabled{opacity:.7;cursor:default}
+#frontActions .detail{flex:1}
+#frontActions button strong{font-weight:500;line-height:1.36}
+#frontActions button .trailInfo{margin-top:4px}
+#frontActions button .trailInfo:empty{display:none}
+#frontActions button .badge{font:13px Menlo,monospace;color:#fce0a8}
+#frontActions button span:last-child{min-width:0}
+#frontActions p{font:15px/1.75 "PingFang SC",sans-serif;margin:0;letter-spacing:.06em;text-wrap:pretty}
+#frontActions p:first-of-type{margin-bottom:1em}
+#frontColumn button:focus-visible:not(.lead){outline:1px solid white}
+@media(max-aspect-ratio:1/1){
+  #foyer{align-items:flex-start;padding:calc(14vh + var(--cut-t)) 0 0 calc(12vw + var(--cut-l));
+    background:linear-gradient(108deg,#031329c9 0%,#041c3485 35%,transparent 80%),linear-gradient(#08152c62,transparent 42%,#0002 85%,#0005)}
+  #frontColumn{max-width:80vw}
+  #frontColumn h1{width:min(58vw,35vh);margin-bottom:5vh}
+  #frontActions button{font-size:clamp(17px,2.38vh,25px)}
+  #frontActions{gap:1.1vh}
+  #frontHint{font-size:13px;right:6vw}
+  #frontUtility{right:calc(5vw + var(--cut-r));gap:7px;top:calc(2.6vh + var(--cut-t));font-size:13px}
+  #frontUtility button{padding:0 13px;min-height:39px}
+  #foyer[data-page="home"] #frontDeck{width:clamp(212px,51vw,234px)}
+  #foyer[data-page="home"] #frontActions button{font-size:clamp(15px,2.07vh,19px);
+    --light:var(--sky-filter);--edge:var(--sky-edge)}
+  #frontActions button svg{left:1em}
+  #foyer[data-page]:not([data-page="home"]){background:linear-gradient(100deg,#041021f5,#08172f9c)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:740px){
+  #foyer{padding-top:calc(clamp(64px,25dvh - 92px,14dvh) + var(--cut-t))}
+  #frontColumn h1{min-width:0;margin-bottom:3dvh}
+  #foyer[data-page="home"] #frontDeck{--row:clamp(38px,7.12dvh,46px)}
+}
+@media(max-height:540px){
+  #foyer{padding:var(--cut-t) 0 var(--cut-b) calc(9vw + var(--cut-l))}
+  #frontColumn h1{width:min(36vw,52vh);margin-bottom:3vh;min-width:140px}
+  #frontColumn{max-height:calc(89dvh - var(--cut-t) - var(--cut-b))}
+  #frontActions{gap:6px;min-width:220px}
+  #foyer[data-page="home"] #frontDeck{--row:clamp(37px,9.66vh,41px);width:190px}
+  #frontActions h2{margin-bottom:.25em}
+  #frontActions button{min-height:clamp(33px,9.66vh,41px);font-size:15px;padding:3px 17px}
+  #foyer[data-page="home"] #frontActions button{font-size:15px}
+  #foyer[data-page="home"] #frontActions button svg{left:.8em;width:1em}
+  #foyer[data-page="home"] #startGame .trailInfo{font-size:10.5px;line-height:1.1}
+  #frontUtility button{min-height:35px;padding:0 12px}
+  #frontActions button .trailInfo{margin:0;font-size:11px}
+  #frontActions p{font-size:13px}
+  #frontActions .back{margin-top:.3em}
+  #frontStatus{font-size:11px;top:100%}
+  #frontUtility,#frontHint{font-size:12px}
+  #frontUtility{top:calc(2.6vh + var(--cut-t))}
+  #foyer[data-page]:not([data-page="home"]) #frontColumn{max-width:64vw}
+}
+@media(max-width:375px), (max-width:430px) and (max-height:690px), (max-width:600px) and (max-height:540px){
+  #frontUtility{right:calc(4vw + var(--cut-r));font-size:12px;gap:5px}
+  #frontUtility button{padding:0 clamp(6px,4vw - 4px,10px)}
+}
+@media(max-width:420px){
+  #frontUtility:has(:disabled) button{padding-inline:clamp(4px,8vw - 22px,10px);letter-spacing:.02em}
+}
+@media(max-height:540px) and (orientation:portrait){
+  #foyer{padding-top:calc(58px + var(--cut-t));padding-left:calc(7vw + var(--cut-l))}
+  #frontColumn{max-height:calc(100dvh - 75px - var(--cut-t) - var(--cut-b))}
+  #frontColumn h1{width:min(52vw,34dvh);min-width:0}
+  #foyer[data-page="home"] #frontDeck{--row:clamp(36px,7.3dvh,39px);width:190px}
+  #foyer[data-page]:not([data-page="home"]) #frontColumn{max-width:85vw}
+  #foyer[data-page]:not([data-page="home"]) #frontDeck{width:min(85vw,315px)}
+}
+@media(max-height:460px) and (orientation:portrait){
+  #foyer{padding-top:calc(49px + var(--cut-t))}
+  #frontUtility{top:calc(6px + var(--cut-t))}
+  #frontColumn h1{width:32dvh;margin-bottom:2dvh}
+  #foyer[data-page="home"] #frontDeck{width:180px}
+  #foyer[data-page="home"] #frontActions{gap:5px}
+}
+@media(max-height:355px){
+  #frontColumn{overflow-y:auto;overflow-x:hidden;padding-left:28px;margin-left:-28px;max-height:90dvh}
+  #frontStatus{position:static}
+}
+@media(orientation:landscape) and (max-width:540px) and (max-height:380px){
+  #foyer{padding-top:calc(44px + var(--cut-t))}
+  #frontColumn{max-height:calc(100dvh - 54px - var(--cut-t) - var(--cut-b));overflow-y:auto}
+}
+@media(max-width:540px) and (max-height:380px){
+  #foyer[data-page="slots"] #frontActions{gap:4px}
+  #foyer[data-page="slots"] #frontActions :is(h2,.back){margin:0}
+}
+@media(orientation:portrait) and (max-width:360px) and (max-height:390px){
+  #foyer{padding-left:calc(3vw + var(--cut-l))}
+  #foyer[data-page="home"] #frontDeck{width:166px}
+  #foyer[data-page="home"] #frontActions button svg{left:.64em;width:.88em}
+}
+@media(prefers-reduced-motion:reduce){#frontActions button{transition:none}}

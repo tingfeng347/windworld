@@ -1,0 +1,58 @@
+#ui.flying>:not(#stick){display:none}
+#paperFade{position:fixed;inset:0;pointer-events:none;background:#020610;opacity:0;z-index:2}
+#paperFade.clear{transition:opacity .41s ease-out}
+#launchScout{color:#f9e7bb;margin-top:9px;font:13px "PingFang SC",sans-serif;white-space:nowrap}
+#launchScout:hover{color:white}
+#paperHUD{position:fixed;inset:0;pointer-events:none;letter-spacing:.1em;text-shadow:0 2px 3px #000,0 0 6px #030a13}
+#paperHUD button{font:14px "PingFang SC",sans-serif;pointer-events:auto;text-shadow:inherit;min-height:40px;touch-action:none}
+.paperTop,.paperBottom{position:absolute;left:0;right:0;display:flex;align-items:center;padding-inline:3vw}
+.paperTop{top:0;padding-block:14px 42px;gap:2vw;background:linear-gradient(#020611df,transparent)}
+.paperTop strong{font-size:22px;letter-spacing:.17em}
+#paperHeight,#paperDistance{font:13px Menlo,monospace;color:var(--ink)}
+#paperHeight{margin-right:auto}
+.paperBottom{bottom:0;padding-block:47px 21px;gap:9px;flex-direction:column;background:linear-gradient(transparent,#020611d6)}
+#paperPin{color:#ffdfa3}
+#paperPin:hover{color:white}
+#paperPin strong{color:var(--paper);font:19px "Songti SC",serif;letter-spacing:.07em}
+#paperDistance{margin-left:13px}
+.paperBottom>span{font-size:12px;color:#ede8dc}
+#paperTarget{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:13px;height:13px;border:1.5px solid #fff2aa;
+  background:#4b381682;box-shadow:0 0 6px #41230c,inset 0 0 3px #3b290b}
+#paperTarget:after{content:"";position:absolute;inset:3px;background:#fff7ca}
+.paperClimb{display:none}
+.touch #palm:has(#touchScout:not([hidden])) #touchFp{grid-column:auto}
+.touch #touchScout{color:#ffe3a9}
+.touch #paperHUD kbd,.touch .paperBottom>span,.touch #launchScout kbd{display:none}
+.touch .paperClimb{display:grid;position:absolute;right:5vw;bottom:max(42px,env(safe-area-inset-bottom));gap:9px}
+.touch .paperClimb button{border-radius:3px;border-bottom:1px solid #f7dfaa83;background:#08141c96;backdrop-filter:blur(5px);min-width:62px}
+.touch .paperBottom{padding-block:18px 0}
+@media(max-width:820px),(max-height:560px){
+  .paperTop{gap:2.36vw;padding-block:8px 23px}
+  .paperTop strong{font-size:17px;letter-spacing:.04em;margin-right:auto}
+  #paperHeight{position:absolute;left:3vw;top:48px;font-size:11px}
+  #paperHUD button{font-size:13px}
+  #paperHUD kbd,#launchScout kbd{display:none}
+  #paperPin strong{font-size:16px}
+  .paperBottom{padding-block:25px 7px}
+  #launchScout{font-size:12px}
+}
+@media(max-width:486px){
+  #launchScout{margin:0;min-height:35px}
+  #trailTools{gap:clamp(7px,3vw,13px)}#trailButtons{gap:9px}
+}
+@media(max-width:410px){
+  .paperTop button[data-key=x]{display:none}
+  .paperTop{gap:3.5vw}
+  #paperPin strong{font-size:14px}
+  #paperDistance{margin-left:7px;font-size:11px}
+}
+@media(max-width:355px){
+  #trailLegend .free{display:none}
+  #paperHUD button{font-size:12px}
+  .paperTop strong{font-size:15px}
+}
+@media(max-height:510px){
+  .paperTop{padding-block:2px 10px}
+  #paperHeight{top:39px}
+  .touch .paperClimb{bottom:27px}
+}
