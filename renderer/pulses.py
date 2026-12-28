@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import subprocess as sp
 
 import cv2 as cv
@@ -74,9 +75,11 @@ def scan(path, cuts):
             if index in cuts:
                 previous = middle = None
             gray = cv.cvtColor(frame, cv.COLOR_BGR2GRAY)
-            current = cv.GaussianBlur(gray, (5, 5), .82)
+            frame = cv.GaussianBlur(gray, (5, 5), .82)
+            current = (frame, match_frame(frame))
             if previous is not None:
-                yield (index-1, *inspect(previous, middle, current))
+                images, matched = zip(previous, middle, current)
+                yield (index-1, *inspect(*images, matched=matched))
             previous, middle = middle, current
             index += 1
     finally:
@@ -105,7 +108,7 @@ def audio(path, reference, count):
         # Bound memory even for long films. Decode the two inputs at 48 kHz.
         raw = sp.check_output([*encode.FFMPEG, '-ss', str(offset/48000), '-i', file,
                                '-map', '0:a:0', '-ac','2','-ar','48000',
-                               '-af', f'atrim=end_sample={length}', '-f','f32le','-'])
+                               '-af', f'aresample=48000,atrim=end_sample={length}', '-f','f32le','-'])
         return np.frombuffer(raw,dtype='<f4').reshape(-1,2)
 
     for start in range(0,count,144000):
@@ -128,14 +131,20 @@ def main():
     frames = int(stream['nb_frames'])
     if any(not 0 < cut < frames for cut in args.cuts):
         parser.error('切点须为影片内部的帧号')
-    with path.with_suffix('.pulses.csv').open('w', newline='') as output:
-        writer = csv.writer(output)
-        writer.writerow(['frame','tracked','mean','p95','peak','x','y'])
-        writer.writerows(scan(path,set(args.cuts)))
-    if args.mix:
-        count = round(float(stream['duration'])*48000)
-        result = list(audio(path,args.mix,count))
-        path.with_suffix('.alignment.json').write_text(json.dumps(result,indent=2)+'\n')
+    # Failed decodes and missing mixes must not truncate an earlier QA report.
+    with TemporaryDirectory(dir=path.parent) as directory:
+        report = Path(directory) / 'pulses.csv'
+        with report.open('w', newline='') as output:
+            writer = csv.writer(output)
+            writer.writerow(['frame','tracked','mean','p95','peak','x','y'])
+            writer.writerows(scan(path,set(args.cuts)))
+        if args.mix:
+            count = round(float(stream['duration'])*48000)
+            result = list(audio(path,args.mix,count))
+            alignment_report = Path(directory) / 'alignment.json'
+            alignment_report.write_text(json.dumps(result,indent=2)+'\n')
+            alignment_report.replace(path.with_suffix('.alignment.json'))
+        report.replace(path.with_suffix('.pulses.csv'))
 
 
 if __name__ == '__main__':

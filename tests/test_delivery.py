@@ -79,6 +79,13 @@ class Delivery(unittest.TestCase):
                     self.assertEqual([r[0] for r in pulses.scan(movie,{3})], [1,4])
                     windows = list(pulses.audio(movie,film.mix,12000))
                     self.assertEqual(windows[0]['compared'],12000)
+                    report = movie.with_suffix('.pulses.csv')
+                    report.write_text('previous')
+                    with patch('sys.argv', ['pulses', str(movie)]), patch.object(
+                            pulses, 'scan', side_effect=ValueError('decode failed')):
+                        with self.assertRaisesRegex(ValueError, 'decode failed'):
+                            pulses.main()
+                    self.assertEqual(report.read_text(), 'previous')
                 self.assertEqual(calls, [(1,'0'),(1,'3'),(2,'3')])
                 self.assertEqual((one/'manifest.json').read_bytes(), before)
                 rows = json.loads((two/'manifest.json').read_text())['editions']['flat']['shots']
@@ -93,6 +100,25 @@ class Delivery(unittest.TestCase):
 
 
 class Quality(unittest.TestCase):
+    @unittest.skipUnless(shutil.which('ffmpeg'), 'needs ffmpeg')
+    def test_resample_before_audio_window(self):
+        try:
+            from renderer import pulses
+        except ModuleNotFoundError as error:
+            if error.name not in ('numpy','cv2'):
+                raise
+            self.skipTest('optional motion screening dependencies')
+        with tempfile.TemporaryDirectory() as folder:
+            paths = []
+            for rate in (48000, 96000):
+                path = Path(folder) / f'{rate}.wav'
+                with wave.open(str(path), 'wb') as out:
+                    out.setparams((2,2,rate,0,'NONE',''))
+                    out.writeframes(bytes(4*rate*4))
+                paths.append(path)
+            windows = list(pulses.audio(*paths, 4*48000))
+            self.assertEqual([w['compared'] for w in windows], [144000, 48000])
+
     def test_pulse_and_lag(self):
         try:
             from renderer import pulses
