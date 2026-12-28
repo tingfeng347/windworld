@@ -49,6 +49,16 @@
       "bytes": 244746,
       "sha256": "ac3a5fadf415283f3a752d1e54ed1a7f2d108c1437a6e393f70f8e585e55f00b",
       "asset": "transit-v4.html"
+    },
+    "wayfarer.html": {
+      "bytes": 22384372,
+      "sha256": "b8d1a92f6eb9545f1c8211cd96bc2de1de564238c0ab8e4117baa949d193588f",
+      "asset": "wayfarer-v1-b8d1a92f6eb9.html"
+    },
+    "wayfarer-worker.js": {
+      "bytes": 2005,
+      "sha256": "cae7b47f14aa05f5125d2af44bf04678ee13415213c5cd2da209adc2afcae498",
+      "asset": "wayfarer-worker-v1-cae7b47f14aa.js"
     }
   }
 }

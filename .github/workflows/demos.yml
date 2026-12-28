@@ -34,6 +34,10 @@ jobs:
           cache=$(python3 -c 'from renderer.assets import CACHE; print(CACHE)')
           cp "$cache"/{last-jump,before-rain,chaochi,transit}.html site/
           cp "$cache/WindFilm.webm" site/
+          # Keep offline storage scoped to the game, separate from other demos.
+          mkdir site/wayfarer
+          cp "$cache/wayfarer.html" site/wayfarer/index.html
+          cp "$cache/wayfarer-worker.js" site/wayfarer/worker.js
           # Keep old bookmarks useful without shipping the two large exports.
           for film in sunrise-mechanic knock-back; do
             url="https://github.com/$GITHUB_REPOSITORY/tree/main/films/$film"
