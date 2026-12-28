@@ -124,7 +124,7 @@ def projection(width):
     return face, face // 16, min(8192, width * 2)
 
 
-def capture(film, width, samples, quality, start, count, dest, *, still=False, mux=True):
+def capture(film, width, samples, quality, start, count, dest, *, still=False, mux=True, report=None):
     frames = ['--cubemap']
     if still:
         frames += ['--frame', str(start)]
@@ -137,6 +137,8 @@ def capture(film, width, samples, quality, start, count, dest, *, still=False, m
         face, border, projected = projection(width)
         stitch = film.binary.with_name('windfilm-stitch' + film.binary.suffix)
         cmd = [stitch, str(face), str(border), str(projected), str(count), '5']
+        if report is not None:
+            cmd += [str(report), str(start)]
         frames.extend(['--cube-border', str(border)])
         options = dict(deep=True, projection=(cmd, (projected, projected // 2)))
         scale = (f'scale={width}:{width//2}:in_range=full:'
@@ -220,7 +222,9 @@ def progressive(path):
     fast.replace(path)
 
 
-def export(film, width, samples, frame=None, with_viewer=False, *, quality='standard', resume=False):
+def export(film, width, samples, frame=None, with_viewer=False, *, quality='standard', resume=False, audit=False):
+    if audit and (quality != 'high' or resume):
+        raise ValueError('接缝检查需要全新渲染的 high 六面输入')
     if quality not in ('standard', 'high'):
         raise ValueError('全景质量须为 standard 或 high')
     if frame is not None and resume:
@@ -230,16 +234,19 @@ def export(film, width, samples, frame=None, with_viewer=False, *, quality='stan
     if frame is not None and not 0 <= frame < film.info['frames']:
         raise ValueError('全景帧号超出影片范围')
     with TemporaryDirectory(dir=film.output) as folder:
+        report = Path(folder) / 'seams.csv' if audit else None
         if frame is not None:
             dest = Path(folder) / f'{frame}-360.png'
-            capture(film, width, samples, quality, frame, 1, dest, still=True)
+            capture(film, width, samples, quality, frame, 1, dest, still=True, report=report)
             print(dest.replace(film.output / dest.name))
+            if report:
+                print(report.replace(film.output / f'{frame}-360.seams.csv'))
             return
         dest = Path(folder) / (film.info['title'] + '-360.mp4')
         if resume:
             resume_movie(film, width, samples, quality, dest)
         else:
-            capture(film, width, samples, quality, 0, film.info['frames'], dest)
+            capture(film, width, samples, quality, 0, film.info['frames'], dest, report=report)
         mark_spherical(dest)
         if resume or quality == 'high':
             progressive(dest)
@@ -251,6 +258,8 @@ def export(film, width, samples, frame=None, with_viewer=False, *, quality='stan
             check_timing(path, video, film.info['frames'], film.info['fps'])
 
         target = encode.publish(film, dest, dest.name, validate=validate)
+        if report:
+            print(report.replace(film.output / dest.with_suffix('.seams.csv').name))
         if with_viewer:
             from web.panorama import viewer
             viewer(film, target, Path(folder))

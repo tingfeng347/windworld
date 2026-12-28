@@ -32,7 +32,7 @@ class Panorama(unittest.TestCase):
                 patch.object(panorama, 'export') as export:
             render.main(['panorama', name, '--quality', 'high', '--frame', '0'])
             self.assertEqual([call.args[0] for call in build.call_args_list], [name, 'windfilm-stitch'])
-            export.assert_called_once_with(film.return_value, 4096, 1, 0, False, quality='high', resume=False)
+            export.assert_called_once_with(film.return_value, 4096, 1, 0, False, quality='high', resume=False, audit=False)
 
     def test_timing_accepts_reordering_but_rejects_missing_or_shortened_frames(self):
         stream = dict(time_base='1/24000', duration_ts=3000)
@@ -139,7 +139,7 @@ class Panorama(unittest.TestCase):
             export.assert_not_called()
             verify.assert_not_called()
             render.main(['panorama', name])
-            export.assert_called_once_with(film.return_value, 4096, 1, None, False, quality='standard', resume=False)
+            export.assert_called_once_with(film.return_value, 4096, 1, None, False, quality='standard', resume=False, audit=False)
             render.main(['verify', name, '--panorama'])
             verify.assert_called_once_with(film.return_value)
 

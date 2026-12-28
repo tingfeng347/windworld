@@ -1,6 +1,7 @@
 // Read six RGBA64LE faces per frame. The square includes a guard band so
 // screen-space effects, depth gathers and glow have neighbours at the join.
 // Project in 16-bit RGB before the single downsample and chroma conversion.
+#include "seams.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -146,23 +147,28 @@ int main(int argc, char** argv) try {
     _setmode(_fileno(stdin), _O_BINARY);
     _setmode(_fileno(stdout), _O_BINARY);
 #endif
-    if (argc != 6) throw std::invalid_argument("usage: windfilm-stitch face border width frames threads");
+    if (argc != 6 && argc != 8) throw std::invalid_argument("usage: windfilm-stitch face border width frames threads [audit.csv first]");
     int f = std::stoi(argv[1]), border = std::stoi(argv[2]), w = std::stoi(argv[3]);
     int frames = std::stoi(argv[4]), workers = std::stoi(argv[5]);
     if (f < 64 || f > 4096 || border < 4 || border > f / 4 || w < 128 || w > 8192 || w % 2 ||
         frames <= 0 || workers <= 0 || workers > 64)
         throw std::invalid_argument("Invalid projection parameters");
+    int first = argc == 8 ? std::stoi(argv[7]) : 0;
+    if (first < 0 || first > INT32_MAX-frames) throw std::invalid_argument("Invalid first frame");
+    windfilm::SeamAudit audit(f, border, argc == 8 ? argv[6] : nullptr);
     const Projection projection(f, border, w);
     std::vector<Pixel> input(6 * f * f), output(w * (w / 2));
     for (int i = 0; i < frames; i++) {
         if (std::fread(input.data(), sizeof(Pixel), input.size(), stdin) != input.size())
             throw std::runtime_error("Incomplete spherical frame " + std::to_string(i));
+        audit.measure(input.data(), first+i);
         projection.project(input.data(), output.data(), workers);
         if (std::fwrite(output.data(), sizeof(Pixel), output.size(), stdout) != output.size())
             throw std::runtime_error("Incomplete output");
     }
     if (std::fgetc(stdin) != EOF || std::ferror(stdin))
         throw std::runtime_error("Unexpected cube stream length");
+    audit.finish();
     if (std::fflush(stdout)) throw std::runtime_error("Flush failed");
     return 0;
 } catch (const std::exception& e) {
