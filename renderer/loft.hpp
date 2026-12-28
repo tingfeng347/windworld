@@ -1,6 +1,5 @@
 #pragma once
 #include "mesh.hpp"
-#include <limits>
 #include <stdexcept>
 
 // Build indexed geometry in metres, independently of the active MeshScope.
@@ -50,10 +49,13 @@ struct Loft {
     template<size_t N> void face(const std::array<uint32_t,N>& v){
         static_assert(N==3 || N==4);
         for(auto index:v) if(index>=mesh.samples.size()) throw std::out_of_range("Bad vertex");
+        for(size_t i=0;i<N;++i)
+            for(size_t j=0;j<i;++j)
+                if(v[i]==v[j]) throw std::invalid_argument("Repeated face vertex");
         auto p=[&](size_t j){return mesh.samples[v[j]].p;};
         V diagonal=p(2)-p(0);
         V normal=cross(diagonal,p(N-1)-p(1));
-        if(!(len(normal)>0)) throw std::invalid_argument("Degenerate face");
+        if(!(len(normal)>0) || !std::isfinite(len(normal))) throw std::invalid_argument("Degenerate face");
         V n=normalized(normal);
         for(size_t i=0;i<N;i++){
             V a=p((i+N-1)%N)-p(i),b=p((i+1)%N)-p(i);
@@ -93,9 +95,11 @@ struct Loft {
         }
     }
     Part finish(V origin=O){
+        for(const auto& s:mesh.samples)
+            if(!(len(s.n)>0) || !std::isfinite(len(s.n)) || !std::isfinite(len(s.p-origin)))
+                throw std::logic_error("Invalid vertex or undefined normal");
         for(auto& s:mesh.samples){
             s.p-=origin;
-            if(!(len(s.n)>0)) throw std::logic_error("Undefined vertex normal");
             s.n=windfilm::normalized(s.n);
         }
         return std::move(mesh);

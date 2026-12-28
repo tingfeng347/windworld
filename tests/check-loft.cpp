@@ -36,8 +36,21 @@ int main() {
     reject([&] { auto p=part; p.samples.push_back(p.samples[0]); closedVolume(p); });
     reject([&] { auto p=part; p.samples[0].n=O; closedVolume(p); });
     reject([&] { auto p=part; std::swap(p.index[1],p.index[2]); closedVolume(p); });
+    // Two outward tetrahedra joined at just one vertex are not a single shell.
+    reject([] {
+        Part pinched;
+        for (V p : {O,X,Y,Z,-X,-Y,-Z}) pinched.samples.push_back({p,Z});
+        pinched.index={0,2,1, 0,1,3, 0,3,2, 1,2,3,
+                       0,4,5, 0,6,4, 0,5,6, 4,6,5};
+        closedVolume(pinched);
+    });
     Loft mesh;
     reject([&] { mesh.ring(0,[](unsigned){}); });
     reject([&] { mesh.ring(3,[](unsigned){}); });
     reject([&] { mesh.bridge({0,0},{0,3}); });
+    mesh.point(O); mesh.point(X); mesh.point(Y);
+    reject([&] { mesh.face<4>({0,1,2,0}); });
+    mesh.face<3>({0,1,2});
+    reject([&] { mesh.finish({NAN,0,0}); });
+    if (mesh.finish().index.size()!=3) return 3;
 }
