@@ -72,6 +72,12 @@ if(BUILD_TESTING)
     set_tests_properties(check-film-bounds PROPERTIES WILL_FAIL TRUE)
     set_tests_properties(check-gpu PROPERTIES LABELS gpu)
 
+    find_program(NODE_TEST_RUNNER node)
+    if(NODE_TEST_RUNNER)
+        add_test(NAME check-depth COMMAND "${NODE_TEST_RUNNER}" tests/check-depth.cjs
+                 WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+    endif()
+
     find_package(Python3 3.9 QUIET COMPONENTS Interpreter)
     if(Python3_Interpreter_FOUND)
         add_test(NAME check-cli COMMAND "${Python3_EXECUTABLE}" -m unittest discover -s tests
