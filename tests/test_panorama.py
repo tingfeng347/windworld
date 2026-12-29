@@ -32,7 +32,7 @@ class Panorama(unittest.TestCase):
                 patch.object(panorama, 'export') as export:
             render.main(['panorama', name, '--quality', 'high', '--frame', '0'])
             self.assertEqual([call.args[0] for call in build.call_args_list], [name, 'windfilm-stitch'])
-            export.assert_called_once_with(film.return_value, 4096, 1, 0, False, quality='high', resume=False)
+            export.assert_called_once_with(film.return_value, 4096, 1, 0, False, quality='high', resume=False, audit=False)
 
     def test_timing_accepts_reordering_but_rejects_missing_or_shortened_frames(self):
         stream = dict(time_base='1/24000', duration_ts=3000)
@@ -118,6 +118,40 @@ class Panorama(unittest.TestCase):
                 panorama.export(film, 1024, 1, quality='high')
             self.assertEqual(path.read_bytes(), b'original')
 
+    def test_audit_failure_does_not_replace_still(self):
+        with TemporaryDirectory() as tmp:
+            film = SimpleNamespace(info=dict(frames=10), output=Path(tmp))
+            still = film.output / '7-360.png'
+            report = still.with_suffix('.seams.csv')
+            still.write_bytes(b'prior')
+            report.mkdir()  # a blocked destination must not cost the old image
+
+            def capture(*args, **kwargs):
+                args[6].write_bytes(b'new')
+                kwargs['report'].write_text('errors')
+
+            with patch.object(panorama, 'capture', side_effect=capture):
+                with self.assertRaises(OSError):
+                    panorama.export(film, 1024, 1, frame=7, quality='high', audit=True)
+            self.assertEqual(still.read_bytes(), b'prior')
+
+    def test_audit_restores_previous_report_on_media_failure(self):
+        with TemporaryDirectory() as tmp:
+            output = Path(tmp) / 'scene-360.mp4'
+            prior = output.with_suffix('.seams.csv')
+            report = Path(tmp) / 'seams.csv'
+            prior.write_text('old')
+            report.write_text('new')
+            with self.assertRaisesRegex(ValueError, 'bad timing'):
+                with panorama.publish_audit(report, output):
+                    raise ValueError('bad timing')
+            self.assertEqual(prior.read_text(), 'old')
+
+    def test_audit_requires_new_high_quality_faces(self):
+        for args in ([], ['--quality', 'high', '--resume']):
+            with self.assertRaises(SystemExit), patch('sys.stderr'):
+                render.options(['panorama', render.films()[0], '--audit', *args])
+
     def test_illegal_moov_position_leaves_data_intact(self):
         with TemporaryDirectory() as temp:
             path = Path(temp) / 'bad.mp4'
@@ -140,7 +174,7 @@ class Panorama(unittest.TestCase):
             export.assert_not_called()
             verify.assert_not_called()
             render.main(['panorama', name])
-            export.assert_called_once_with(film.return_value, 4096, 1, None, False, quality='standard', resume=False)
+            export.assert_called_once_with(film.return_value, 4096, 1, None, False, quality='standard', resume=False, audit=False)
             render.main(['verify', name, '--panorama'])
             verify.assert_called_once_with(film.return_value)
 

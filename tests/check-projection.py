@@ -54,3 +54,27 @@ for y, count in [(height//2, 2), (round(height * (.5 - math.atan(1/math.sqrt(2))
     channels = field[start:start+3]
     if sum(v > 10000 for v in channels) != count or abs(sum(channels) - 65535) > 1:
         raise RuntimeError(f'Incorrect {count}-face overlap at {x}, {y}: {list(channels)}')
+
+# Identical directions should match. Corrupt just the right face on frame 38.
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+with TemporaryDirectory() as directory:
+    report = Path(directory) / 'edges.csv'
+    broken = bytes(face*face*8) + data[face*face*8:]
+    frames = data + broken
+    two = cmd[:-2] + ['2', '3']
+    audited = sp.check_output(two+[str(report),'37'],input=frames)
+    if audited != sp.check_output(two,input=frames):
+        raise RuntimeError('Audit changed projected pixels')
+    rows = list(csv.DictReader(report.open()))
+    if len(rows)!=24 or len({r['edge'] for r in rows[:12]})!=12:
+        raise RuntimeError('Missing edges')
+    for i,r in enumerate(rows):
+        if int(r['frame'])!=37+i//12 or int(r['points'])!=face-2*border+1:
+            raise RuntimeError('Invalid sample count or timeline')
+        bad = i>=12 and 'r' in r['edge']
+        if bad and (float(r['p99'])<100 or int(r['over10'])!=int(r['points'])):
+            raise RuntimeError('Missed seam')
+        if not bad and float(r['max'])>.02:
+            raise RuntimeError('Incorrect edge orientation')
