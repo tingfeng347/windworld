@@ -77,6 +77,13 @@ jobs:
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
           mkdir -m 700 -p "$XDG_RUNTIME_DIR"
           ctest --test-dir build/native -C Release -L gpu --output-on-failure --no-tests=error
+      - name: Test dual deliveries and motion checks with the system Python
+        if: runner.os == 'Linux'
+        run: |
+          export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
+          sudo apt-get install -y --no-install-recommends python3-opencv python3-numpy
+          /usr/bin/python3 -m unittest discover -s tests -p test_delivery.py
+          python3 tests/check-delivery.py
       - name: Export and decode the starter with its stereo score
         if: runner.os == 'Linux'
         run: |
