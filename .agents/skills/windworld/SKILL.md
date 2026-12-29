@@ -50,6 +50,7 @@ python3 render.py verify last-jump
 - 查看静帧并播放或抽查预览，检查剪辑点、穿插、闪烁和结尾。每次导出视频后执行对应的 `verify` 命令。先核对进程退出状态，避免把上次留下的文件当成本次结果。
 - 母版沿用各镜头的采样设置。`--samples` 会覆盖这些设置，`movie` 的 `--width` 仅适用于预览。中断后用相同参数加 `--resume` 续渲。仅从已有母版重建 1080p 兼容版时用 `movie <id> --compat`。
 - 影片有专用 `verify.py` 时查看其 JSON 报告。通用检查只覆盖帧数和色彩标记。另用 `ffprobe -v error -show_streams -show_format -of json "<file>"` 查看各轨道，用 `ffmpeg -v error -xerror -i "<file>" -f null -` 解码全片，按需求核对时长、帧率、音轨和字幕。
+- 分段重拍或需要核对合片来源时，按[验片手册](../../../docs/film-review.md)用 `python3 -m renderer.conform` 比对母版和对应清单。已重新编码的兼容版不适用。
 - 交付 `out/<id>/` 中用户要求的文件链接。预览为 `preview.mp4`，HEVC 母版为 `<title>-4K.mp4`，H.264 兼容版为 `<title>.mp4`。说明实际尺寸、时长、音轨和检查结果。生成的媒体和缓存不随源码提交。
 
 ## 交互网页

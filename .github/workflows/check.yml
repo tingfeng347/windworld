@@ -73,7 +73,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers ffmpeg
+          sudo apt-get install -y --no-install-recommends libvulkan1 mesa-vulkan-drivers ffmpeg python3-numpy
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
           mkdir -m 700 -p "$XDG_RUNTIME_DIR"
           ctest --test-dir build/native -C Release -L gpu --output-on-failure --no-tests=error
@@ -93,12 +93,16 @@ jobs:
           cp tests/film.cpp films/ci-colors/film.cpp
           python3 render.py movie ci-colors --resume
           python3 render.py verify ci-colors
+          python3 -m renderer.conform out/ci-colors/*-4K.mp4 build/reels/ci-colors/list.ffconcat
       - name: Check opt-in panorama export using synthetic frames
         if: runner.os == 'Linux'
         run: |
           export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg"
           test -z "$(find out -name '*-360.*' -o -name '360-preview.html')"
+          python3 -m unittest discover -s tests -p test_conform.py
           python3 -m unittest discover -s tests -p test_panorama.py
           python3 render.py panorama ci-colors --width 1024
           python3 render.py verify ci-colors --panorama
+          /usr/bin/python3 -m unittest discover -s tests -p test_seams.py
+          /usr/bin/python3 -m renderer.seams out/ci-colors/*-360.mp4
           test ! -f out/ci-colors/360-preview.html

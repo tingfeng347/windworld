@@ -99,6 +99,8 @@ python3 render.py verify last-jump
 - `--compat` 从已有母版重新生成 1080p 兼容版。
 - `--encoder libx265` 指定用软件编码 HEVC。
 
+分段重拍后，参照[分段合片与全景验片](film-review.md)逐帧比对母版与源片段。全景还可按接缝峰值回看。
+
 ## 导出 360° 全景视频
 
 `movie`、`still` 和 `web` 默认都不会生成全景视频。需要时可以直接说「用 `$windworld-360` 把《最后一次跃迁》导出为 360° 全景视频，附离线环视预览」。[全景 Skill](../.agents/skills/windworld-360/SKILL.md) 只在明确要求全景输出或验片时使用。也可以按需运行下面的命令。

@@ -16,6 +16,8 @@ Work from the repository root. Run `python3 render.py list` and read the selecte
 - **Offline video player** — Add `--viewer` to the panorama movie command only when requested. It also writes `360-preview.html` with an embedded video up to 2048 pixels wide. The MP4 carries the original optional subtitles. Use the interactive web export for free movement.
 - **Verify** — `python3 render.py verify last-jump --panorama` checks the 2:1 H.264 file, projection, frame timing and expected audio and subtitle tracks, then decodes it. Check the exit status before linking the requested files. Report actual dimensions, duration and checks. Keep generated media outside source commits.
 
+For a deep review, follow the [film review procedure](../../../docs/film-review.md). Use `python3 -m renderer.conform` with the matching resume playlist to compare decoded frames. Use `python3 -m renderer.seams` with NumPy to rank edges for visual inspection. A high score may be a real architectural edge. Keep these optional checks separate from normal export.
+
 ## Inspect the sphere
 
 Check seams, rear views and poles at representative shot changes. For the optional player, test playback, drag, zoom and reset offline. With Chrome and Playwright installed, run `node tests/check-panorama.cjs last-jump` for the chosen film.
