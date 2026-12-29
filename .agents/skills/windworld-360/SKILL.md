@@ -20,6 +20,8 @@ For a deep review, follow the [film review procedure](../../../docs/film-review.
 
 ## Inspect the sphere
 
+For dual deliveries, use the [production checklist](../../../docs/city-film.md) to verify each player mode and separate raw cube-edge measurements from playback inspection.
+
 Check seams, rear views and poles at representative shot changes. For the optional player, test playback, drag, zoom and reset offline. With Chrome and Playwright installed, run `node tests/check-panorama.cjs last-jump` for the chosen film.
 
 For new scenes, compute animation from the frame and shutter time so all six faces agree. Use `r.sample(index, count)` to keep the same pinhole across faces. Bind main and reflected views with `gpu.camera(shot)` and pass the main binding to `accumulate()` for every sample. Reject intersections behind the eye and use `windfilmPanorama` for effects that would otherwise repeat at each face edge.
